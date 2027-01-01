@@ -79,7 +79,7 @@ const Skills = () => {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.4rem' }}>
               {filteredTech.map((skill, index) => (
-                <div key={index}>
+                <div key={skill.name}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.4rem', fontSize: '0.95rem' }}>
                     <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 600 }}>
                       <span style={{ color: skill.color }}>{skill.icon}</span> {skill.name}
@@ -135,9 +135,15 @@ const Skills = () => {
                 const strokeDashoffset = circumference - (skill.percent / 100) * circumference;
 
                 return (
-                  <div key={index} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                  <div key={skill.name} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                     <div style={{ position: 'relative', width: '100px', height: '100px' }}>
-                      <svg width="100" height="100" viewBox="0 0 100 100">
+                      <svg
+                        width="100"
+                        height="100"
+                        viewBox="0 0 100 100"
+                        role="img"
+                        aria-label={`${skill.name} proficiency: ${skill.percent}%`}
+                      >
                         <circle
                           cx="50"
                           cy="50"

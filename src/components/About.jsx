@@ -96,8 +96,8 @@ const About = () => {
                 marginTop: '1.5rem'
               }}
             >
-              {stats.map((stat, idx) => (
-                <div key={idx} className="glass-card" style={{ padding: '1rem', textAlign: 'center' }}>
+              {stats.map((stat) => (
+                <div key={stat.label} className="glass-card" style={{ padding: '1rem', textAlign: 'center' }}>
                   <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--primary-cyan)' }}>{stat.value}</div>
                   <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>{stat.label}</div>
                 </div>
