@@ -35,7 +35,7 @@ const Skills = () => {
         </p>
 
         {/* Category Filters */}
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '0.8rem', marginBottom: '3rem' }}>
+        <div className="skills-filter" style={{ display: 'flex', justifyContent: 'center', gap: '0.8rem', marginBottom: '3rem' }}>
           {[
             { id: 'all', label: 'All Technologies' },
             { id: 'backend', label: 'Backend & Java' },
@@ -194,6 +194,21 @@ const Skills = () => {
       <style>{`
         @media (max-width: 900px) {
           #skills .container > div { grid-template-columns: 1fr !important; }
+        }
+
+        @media (max-width: 600px) {
+          #skills .container > div.skills-filter {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 0.75rem;
+          }
+          #skills .skills-filter button {
+            width: 100%;
+            min-height: 3.3rem;
+            padding: 0.65rem 0.45rem;
+            font-size: 0.82rem;
+            line-height: 1.25;
+          }
         }
       `}</style>
     </section>
