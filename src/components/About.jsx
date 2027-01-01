@@ -26,7 +26,7 @@ const About = () => {
           Passionate Java & Backend Developer committed to building scalable systems and intuitive interfaces.
         </p>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '0.9fr 1.1fr', gap: '3.5rem', alignItems: 'center' }}>
+        <div className="about-grid" style={{ display: 'grid', gridTemplateColumns: '0.9fr 1.1fr', gap: '3.5rem', alignItems: 'center' }}>
 
           {/* Left Column: Picture Card */}
           <motion.div
@@ -125,7 +125,7 @@ const About = () => {
             </p>
 
             {/* Interactive Tab Header */}
-            <div style={{ display: 'flex', gap: '0.8rem', marginBottom: '1.2rem', borderBottom: '1px solid var(--glass-border)', paddingBottom: '0.8rem' }}>
+            <div className="about-tabs" style={{ display: 'flex', gap: '0.8rem', marginBottom: '1.2rem', borderBottom: '1px solid var(--glass-border)', paddingBottom: '0.8rem' }}>
               {[
                 { id: 'philosophy', label: 'My Philosophy', icon: <Code size={16} /> },
                 { id: 'education', label: 'Education & Focus', icon: <GraduationCap size={16} /> },
@@ -176,7 +176,7 @@ const About = () => {
               )}
 
               {activeTab === 'strengths' && (
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem', fontSize: '0.9rem', color: 'var(--text-main)' }}>
+                <div className="about-strengths" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem', fontSize: '0.9rem', color: 'var(--text-main)' }}>
                   {[
                     'Object-Oriented Design',
                     'Database Schema & SQL Optimization',
@@ -194,7 +194,7 @@ const About = () => {
               )}
             </div>
 
-            <div style={{ marginTop: '2rem' }}>
+            <div className="about-actions" style={{ marginTop: '2rem' }}>
               <a href="Resume.pdf" download className="btn-primary">
                 <FileText size={18} /> View Official CV / Resume
               </a>
@@ -204,6 +204,39 @@ const About = () => {
 
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 900px) {
+          #about .about-grid {
+            grid-template-columns: 1fr !important;
+            gap: 2.5rem;
+            text-align: center;
+          }
+          #about .about-tabs {
+            flex-wrap: wrap;
+            justify-content: center;
+          }
+          #about .about-actions {
+            display: flex;
+            justify-content: center;
+          }
+        }
+
+        @media (max-width: 600px) {
+          #about .about-strengths {
+            grid-template-columns: 1fr !important;
+            text-align: left;
+          }
+          #about .about-tabs button {
+            flex: 1 1 140px;
+            justify-content: center;
+          }
+          #about .about-actions .btn-primary {
+            width: 100%;
+            justify-content: center;
+          }
+        }
+      `}</style>
     </section>
   );
 };

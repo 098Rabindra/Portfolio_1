@@ -45,11 +45,12 @@ const Hero = () => {
 
         {/* Left Column: Greeting & Bio */}
         <motion.div
+          className="hero-left"
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <div className="badge" style={{ marginBottom: '1.2rem' }}>
+          <div className="badge hero-badge" style={{ marginBottom: '1.2rem' }}>
             <Sparkles size={14} /> Available for Developer Roles
           </div>
 
@@ -57,11 +58,11 @@ const Hero = () => {
             Hello, It's Me
           </h3>
 
-          <h1 style={{ fontSize: '3.2rem', fontWeight: 800, lineHeight: 1.15, marginBottom: '0.8rem' }}>
+          <h1 className="hero-name" style={{ fontSize: '3.2rem', fontWeight: 800, lineHeight: 1.15, marginBottom: '0.8rem' }}>
             Rabindra <span className="gradient-text">Dakua</span>
           </h1>
 
-          <h2 style={{ fontSize: '1.6rem', fontWeight: 600, color: 'var(--text-main)', marginBottom: '1.2rem', height: '2.2rem' }}>
+          <h2 className="hero-role" style={{ fontSize: '1.6rem', fontWeight: 600, color: 'var(--text-main)', marginBottom: '1.2rem', height: '2.2rem' }}>
             And I'm a <span style={{ color: 'var(--primary-cyan)', fontFamily: 'var(--font-code)' }}>{displayText}</span>
             <span style={{ animation: 'pulseGlow 1s infinite', color: 'var(--primary-cyan)' }}>|</span>
           </h2>
@@ -81,11 +82,11 @@ const Hero = () => {
           </div>
 
           {/* Social Links */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          <div className="hero-social" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <span style={{ fontSize: '0.85rem', color: 'var(--text-dim)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               Connect:
             </span>
-            <div style={{ display: 'flex', gap: '0.75rem' }}>
+            <div className="hero-social-icons" style={{ display: 'flex', gap: '0.75rem' }}>
               {[
                 { icon: <Linkedin size={18} />, href: 'https://www.linkedin.com', label: 'LinkedIn' },
                 { icon: <Github size={18} />, href: 'https://github.com', label: 'GitHub' },
@@ -317,6 +318,49 @@ const Hero = () => {
           }
           #home p { margin-left: auto; margin-right: auto; }
           #home .btn-primary, #home .btn-secondary { justify-content: center; width: 100%; }
+          #home .hero-badge {
+            max-width: 100%;
+            white-space: normal;
+            text-align: center;
+          }
+          #home .hero-name {
+            font-size: 2.7rem;
+            overflow-wrap: anywhere;
+          }
+          #home .hero-role {
+            height: auto !important;
+            min-height: 2.2rem;
+            line-height: 1.35;
+            overflow-wrap: anywhere;
+          }
+          #home .hero-social {
+            flex-wrap: wrap;
+            justify-content: center;
+          }
+          #home .hero-social-icons {
+            flex-wrap: wrap;
+            justify-content: center;
+          }
+        }
+
+        @media (max-width: 600px) {
+          #home {
+            padding-top: 7rem !important;
+          }
+          #home .container {
+            padding-left: 1.1rem;
+            padding-right: 1.1rem;
+          }
+          #home .hero-name {
+            font-size: 2.1rem;
+          }
+          #home .hero-role {
+            font-size: 1.15rem;
+            min-height: 3.1rem;
+          }
+          #home .hero-badge {
+            font-size: 0.72rem;
+          }
         }
       `}</style>
     </section>
