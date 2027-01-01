@@ -1,0 +1,258 @@
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Award, ZoomIn, X, CheckCircle } from 'lucide-react';
+
+const Certificates = () => {
+  /** @type {[any, Function]} */
+  const [selectedCert, setSelectedCert] = useState(/** @type {any} */ (null));
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setSelectedCert(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  const certificates = [
+    {
+      id: 1,
+      title: 'Java Programming',
+      organization: 'CodeSoft Corporation',
+      date: 'Certified Developer',
+      image: 'images/certificate1.jpg',
+      description: 'Comprehensive certification in Java core syntax, Object-Oriented Programming (OOP), exception handling, multi-threading, and file IO.'
+    },
+    {
+      id: 2,
+      title: 'Technology Job Simulation',
+      organization: 'Deloitte',
+      date: 'Professional Simulation',
+      image: 'images/certificate2.jpg',
+      description: 'Completed virtual software engineering simulation covering enterprise tech stacks, system design analysis, and developer troubleshooting.'
+    },
+    {
+      id: 3,
+      title: 'SQL Database Fundamentals',
+      organization: 'HackerRank',
+      date: 'Skill Verified',
+      image: 'images/certificate3.png',
+      description: 'Certified expertise in complex SQL queries, relational joins, aggregation, schema design, and database data manipulation language (DML).'
+    }
+  ];
+
+  return (
+    <section id="certificates" className="section-padding">
+      <div className="container">
+        <h2 className="section-title">My <span>Certificates</span></h2>
+        <p className="section-subtitle">
+          Verified certifications validating expertise in Java development, database management, and software engineering.
+        </p>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
+          {certificates.map((cert, index) => (
+            <motion.div
+              key={cert.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.15 }}
+              className="glass-card"
+              style={{
+                borderRadius: '20px',
+                overflow: 'hidden',
+                cursor: 'pointer',
+                display: 'flex',
+                flexDirection: 'column'
+              }}
+              onClick={() => setSelectedCert(cert)}
+            >
+              {/* Image Container */}
+              <div style={{ position: 'relative', height: '200px', background: '#0b0f19', overflow: 'hidden' }}>
+                <img
+                  src={cert.image}
+                  alt={cert.title}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    transition: 'transform 0.4s ease'
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.06)')}
+                  onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
+                />
+                <div
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    background: 'rgba(0, 0, 0, 0.4)',
+                    opacity: 0,
+                    transition: 'opacity 0.3s ease',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: '#fff',
+                    gap: '0.5rem',
+                    fontWeight: 700
+                  }}
+                  className="cert-overlay"
+                >
+                  <ZoomIn size={24} /> Zoom Certificate
+                </div>
+              </div>
+
+              {/* Info Container */}
+              <div style={{ padding: '1.5rem', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--primary-cyan)', fontSize: '0.8rem', fontWeight: 700, marginBottom: '0.4rem' }}>
+                    <Award size={16} /> {cert.organization}
+                  </div>
+                  <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: '#fff', marginBottom: '0.5rem' }}>
+                    {cert.title}
+                  </h3>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.5 }}>
+                    {cert.description}
+                  </p>
+                </div>
+
+                <div style={{ marginTop: '1.2rem', paddingTop: '1rem', borderTop: '1px solid var(--glass-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--text-dim)' }}>{cert.date}</span>
+                  <span style={{ fontSize: '0.85rem', color: 'var(--primary-cyan)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                    View <ZoomIn size={14} />
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Certificate Zoom Lightbox Modal */}
+        <AnimatePresence>
+          {selectedCert && (
+            <div
+              style={{
+                position: 'fixed',
+                inset: 0,
+                zIndex: 9999,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '1.5rem',
+                background: 'rgba(0, 0, 0, 0.88)',
+                backdropFilter: 'blur(16px)',
+                WebkitBackdropFilter: 'blur(16px)'
+              }}
+              onClick={() => setSelectedCert(null)}
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9, y: 15 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9, y: 15 }}
+                transition={{ duration: 0.25 }}
+                className="glass-card"
+                style={{
+                  width: '100%',
+                  maxWidth: '680px',
+                  maxHeight: '88vh',
+                  overflowY: 'auto',
+                  borderRadius: '20px',
+                  padding: '1.75rem 1.5rem 1.5rem 1.5rem',
+                  position: 'relative',
+                  border: '1px solid rgba(0, 242, 254, 0.4)',
+                  boxShadow: '0 20px 50px rgba(0, 0, 0, 0.85), 0 0 30px rgba(0, 242, 254, 0.15)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center'
+                }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                {/* Close Button (Cross Symbol) inside Modal Box */}
+                <button
+                  onClick={() => setSelectedCert(null)}
+                  aria-label="Close modal"
+                  style={{
+                    position: 'absolute',
+                    top: '1rem',
+                    right: '1rem',
+                    background: 'rgba(0, 242, 254, 0.12)',
+                    border: '1px solid var(--primary-cyan)',
+                    color: 'var(--primary-cyan)',
+                    width: '38px',
+                    height: '38px',
+                    borderRadius: '50%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                    zIndex: 10,
+                    boxShadow: '0 0 12px rgba(0, 242, 254, 0.3)',
+                    transition: 'all 0.2s ease'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = 'scale(1.1)';
+                    e.currentTarget.style.background = 'var(--primary-cyan)';
+                    e.currentTarget.style.color = '#07090e';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'scale(1)';
+                    e.currentTarget.style.background = 'rgba(0, 242, 254, 0.12)';
+                    e.currentTarget.style.color = 'var(--primary-cyan)';
+                  }}
+                >
+                  <X size={22} strokeWidth={2.5} />
+                </button>
+
+                {/* Modal Header */}
+                <div style={{ textAlign: 'center', marginBottom: '1rem', paddingRight: '2rem', paddingLeft: '2rem' }}>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: 'var(--primary-cyan)', fontSize: '0.8rem', fontWeight: 700 }}>
+                    <Award size={15} /> Verified Certification
+                  </div>
+                  <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#fff', marginTop: '0.1rem', marginBottom: '0.2rem' }}>
+                    {selectedCert.title}
+                  </h2>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>
+                    Issued by <strong style={{ color: '#fff' }}>{selectedCert.organization}</strong>
+                  </p>
+                </div>
+
+                {/* Certificate Image Frame - Compact Sizing */}
+                <div
+                  style={{
+                    width: '100%',
+                    borderRadius: '14px',
+                    overflow: 'hidden',
+                    border: '1px solid var(--glass-border)',
+                    boxShadow: '0 12px 30px rgba(0,0,0,0.6)',
+                    background: '#05070c',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center'
+                  }}
+                >
+                  <img
+                    src={selectedCert.image}
+                    alt={selectedCert.title}
+                    style={{
+                      width: '100%',
+                      maxHeight: '350px',
+                      objectFit: 'contain',
+                      display: 'block'
+                    }}
+                  />
+                </div>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>
+
+      </div>
+      <style>{`
+        .glass-card:hover .cert-overlay { opacity: 1 !important; }
+      `}</style>
+    </section>
+  );
+};
+
+export default Certificates;

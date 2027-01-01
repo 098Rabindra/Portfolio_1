@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills - Portfolio</title>
+    <script>
+        if (!sessionStorage.getItem('portfolio_accessed')) {
+            window.location.replace('index.html');
+        }
+    </script>
+    <link rel="stylesheet" href="stylesheet.css?v=3">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <header class="header">
+        <a href="index.html" class="logo">Portfolio</a>
+        <div class="timezone-display">
+            <i class="bx bx-time"></i>
+            <span id="time"></span>
+        </div>
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav class="navbar" id="navbar">
+            <a href="index.html" style="--i:1">Home</a>
+            <a href="about.html" style="--i:2">About</a>
+            <a href="services.html" style="--i:3">Services</a>
+            <a href="projects.html" style="--i:4">Projects</a>
+            <a href="skills.html" class="active" style="--i:5">Skills</a>
+            <a href="certificates.html" style="--i:6">Certificates</a>
+            <a href="contact.html" style="--i:7">Contact</a>
+        </nav>
+    </header>
+
+    <section class="skills-page" id="Skills">
+        <h1 class="sub-title">Expertise & <span>Skills</span></h1>
+
+        <div class="skills-section">
+            <h2 class="section-heading">Technical Proficiency</h2>
+            <div class="skills-grid">
+                <!-- HTML5 -->
+                <div class="skill-card" style="--glow-color: #f06529;">
+                    <div class="skill-icon"><i class="bx bxl-html5"></i></div>
+                    <div class="skill-info">
+                        <div class="skill-header">
+                            <span>HTML5</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-bar" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CSS3 -->
+                <div class="skill-card" style="--glow-color: #2965f1;">
+                    <div class="skill-icon"><i class="bx bxl-css3"></i></div>
+                    <div class="skill-info">
+                        <div class="skill-header">
+                            <span>CSS3</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-bar" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- JavaScript -->
+                <div class="skill-card" style="--glow-color: #f7df1e;">
+                    <div class="skill-icon"><i class="bx bxl-javascript"></i></div>
+                    <div class="skill-info">
+                        <div class="skill-header">
+                            <span>JavaScript</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-bar" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Java -->
+                <div class="skill-card" style="--glow-color: #5382a1;">
+                    <div class="skill-icon"><i class="bx bxl-java"></i></div>
+                    <div class="skill-info">
+                        <div class="skill-header">
+                            <span>Java</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-bar" style="width: 95%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SQL/Oracle -->
+                <div class="skill-card" style="--glow-color: #f80000;">
+                    <div class="skill-icon"><i class="bx bxs-data"></i></div>
+                    <div class="skill-info">
+                        <div class="skill-header">
+                            <span>Oracle SQL</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-bar" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Python -->
+                <div class="skill-card" style="--glow-color: #3776ab;">
+                    <div class="skill-icon"><i class="bx bxl-python"></i></div>
+                    <div class="skill-info">
+                        <div class="skill-header">
+                            <span>Python</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-bar" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="skills-section">
+            <h2 class="section-heading">Professional Strengths</h2>
+            <div class="radial-skills-grid">
+                <div class="radial-skill-card">
+                    <div class="radial-progress" style="--percent: 90; --color: #00eeff;">
+                        <svg>
+                            <circle cx="70" cy="70" r="70"></circle>
+                            <circle cx="70" cy="70" r="70" class="progress"></circle>
+                        </svg>
+                        <div class="percent">90%</div>
+                    </div>
+                    <span>Creativity</span>
+                </div>
+
+                <div class="radial-skill-card">
+                    <div class="radial-progress" style="--percent: 85; --color: #ff0077;">
+                        <svg>
+                            <circle cx="70" cy="70" r="70"></circle>
+                            <circle cx="70" cy="70" r="70" class="progress"></circle>
+                        </svg>
+                        <div class="percent">85%</div>
+                    </div>
+                    <span>Communication</span>
+                </div>
+
+                <div class="radial-skill-card">
+                    <div class="radial-progress" style="--percent: 80; --color: #00ff88;">
+                        <svg>
+                            <circle cx="70" cy="70" r="70"></circle>
+                            <circle cx="70" cy="70" r="70" class="progress"></circle>
+                        </svg>
+                        <div class="percent">80%</div>
+                    </div>
+                    <span>Problem Solving</span>
+                </div>
+
+                <div class="radial-skill-card">
+                    <div class="radial-progress" style="--percent: 95; --color: #ff9900;">
+                        <svg>
+                            <circle cx="70" cy="70" r="70"></circle>
+                            <circle cx="70" cy="70" r="70" class="progress"></circle>
+                        </svg>
+                        <div class="percent">95%</div>
+                    </div>
+                    <span>Teamwork</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <p>© 2026 Portfolio | Rabindra Dakua. All Rights Reserved.</p>
+    </footer>
+    <script src="main.js"></script>
+</body>
+
+</html>

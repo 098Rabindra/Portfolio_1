@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Portfolio</title>
+    <script>
+        if (!sessionStorage.getItem('portfolio_accessed')) {
+            window.location.replace('index.html');
+        }
+    </script>
+    <link rel="stylesheet" href="stylesheet.css?v=3">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <header class="header">
+        <a href="index.html" class="logo">Portfolio</a>
+        <div class="timezone-display">
+            <i class="bx bx-time"></i>
+            <span id="time"></span>
+        </div>
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav class="navbar" id="navbar">
+            <a href="index.html" style="--i:1">Home</a>
+            <a href="about.html" style="--i:2">About</a>
+            <a href="services.html" style="--i:3">Services</a>
+            <a href="projects.html" style="--i:4">Projects</a>
+            <a href="skills.html" style="--i:5">Skills</a>
+            <a href="certificates.html" style="--i:6">Certificates</a>
+            <a href="contact.html" class="active" style="--i:7">Contact</a>
+        </nav>
+    </header>
+
+    <section class="contact" id="contact">
+        <div class="contact-text">
+            <h2>Contact <span>Me</span></h2>
+            <h4>I’m a passionate and skilled Java Developer. Feel free to reach out via the form below or social links.</h4>
+            <div class="contact-list">
+                <li><i class="bx bxl-gmail"></i> dakuarabindra2001@gmail.com</li>
+                <li><i class="bx bxs-phone"></i> 6372611375</li>
+            </div>
+            <div class="contact-icons">
+                <a href="https://www.facebook.com" target="_blank"><i class="bx bxl-facebook-circle"></i></a>
+                <a href="https://www.linkedin.com" target="_blank"><i class="bx bxl-linkedin"></i></a>
+                <a href="https://github.com" target="_blank"><i class="bx bxl-github"></i></a>
+            </div>
+        </div>
+        <div class="contact-form">
+            <form action="">
+                <input type="text" placeholder="Enter Your Name" required>
+                <input type="email" placeholder="Enter Your Email" required>
+                <textarea cols="40" rows="10" placeholder="Enter Your Message" required></textarea>
+                <button type="submit" class="send">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <p>© 2026 Portfolio | Rabindra Dakua. All Rights Reserved.</p>
+    </footer>
+    <script src="main.js"></script>
+</body>
+
+</html>

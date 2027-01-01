@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificates - Portfolio</title>
+    <script>
+        if (!sessionStorage.getItem('portfolio_accessed')) {
+            window.location.replace('index.html');
+        }
+    </script>
+    <link rel="stylesheet" href="stylesheet.css?v=3">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <!-- Certificate Modal -->
+    <div class="certificate-modal" id="certificateModal">
+        <span class="close">&times;</span>
+        <img class="modal-img" id="modalImage" alt="Certificate Zoom">
+        <h3 id="modalTitle"></h3>
+        <p id="modalOrg"></p>
+    </div>
+
+    <header class="header">
+        <a href="index.html" class="logo">Portfolio</a>
+        <div class="timezone-display">
+            <i class="bx bx-time"></i>
+            <span id="time"></span>
+        </div>
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav class="navbar" id="navbar">
+            <a href="index.html" style="--i:1">Home</a>
+            <a href="about.html" style="--i:2">About</a>
+            <a href="services.html" style="--i:3">Services</a>
+            <a href="projects.html" style="--i:4">Projects</a>
+            <a href="skills.html" style="--i:5">Skills</a>
+            <a href="certificates.html" class="active" style="--i:6">Certificates</a>
+            <a href="contact.html" style="--i:7">Contact</a>
+        </nav>
+    </header>
+
+    <section class="certificate" id="certificate">
+        <h1 class="sub-title">My <span>Certificates</span></h1>
+        <div class="container">
+            <div class="certificate-card">
+                <img src="images/certificate1.jpg" alt="Certificate 1">
+                <h3>Java Programming</h3>
+                <p>Code Soft Corporation</p>
+            </div>
+            <div class="certificate-card">
+                <img src="images/certificate2.jpg" alt="Certificate 2">
+                <h3>Technology Job Simulation</h3>
+                <p>Deloitte</p>
+            </div>
+            <div class="certificate-card">
+                <img src="images/certificate3.png" alt="Certificate 3">
+                <h3>SQL Database Fundamentals</h3>
+                <p>Hacker Rank</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <p>© 2026 Portfolio | Rabindra Dakua. All Rights Reserved.</p>
+    </footer>
+    <script src="main.js"></script>
+</body>
+
+</html>

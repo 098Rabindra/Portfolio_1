@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Portfolio</title>
+    <script>
+        if (!sessionStorage.getItem('portfolio_accessed')) {
+            window.location.replace('index.html');
+        }
+    </script>
+    <link rel="stylesheet" href="stylesheet.css?v=3">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <header class="header">
+        <a href="index.html" class="logo">Portfolio</a>
+        <div class="timezone-display">
+            <i class="bx bx-time"></i>
+            <span id="time"></span>
+        </div>
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav class="navbar" id="navbar">
+            <a href="index.html" style="--i:1">Home</a>
+            <a href="about.html" style="--i:2">About</a>
+            <a href="services.html" style="--i:3">Services</a>
+            <a href="projects.html" class="active" style="--i:4">Projects</a>
+            <a href="skills.html" style="--i:5">Skills</a>
+            <a href="certificates.html" style="--i:6">Certificates</a>
+            <a href="contact.html" style="--i:7">Contact</a>
+        </nav>
+    </header>
+
+    <section id="project">
+        <h1 class="sub-title">My <span>Projects</span></h1>
+        <div class="projects-container">
+            <div class="project-card">
+                <img src="images/java-swing.png" alt="Quiz App">
+                <div class="project-info">
+                    <h3>Java Swing Quiz Application</h3>
+                    <p>Java • Swing • Interactive</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="images/student-management.png" alt="Student Management">
+                <div class="project-info">
+                    <h3>Student Management System</h3>
+                    <p>PHP • MySQL • CRUD</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="images/face-recognition.png" alt="Face Recognition">
+                <div class="project-info">
+                    <h3>Face Recognition System</h3>
+                    <p>Python • Machine Learning • OpenCV</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="images/payment-integration-system.png" alt="Payment System">
+                <div class="project-info">
+                    <h3>Payment Integration System</h3>
+                    <p>Java • Spring Boot • API</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <p>© 2026 Portfolio | Rabindra Dakua. All Rights Reserved.</p>
+    </footer>
+    <script src="main.js"></script>
+</body>
+
+</html>
