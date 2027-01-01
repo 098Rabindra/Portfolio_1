@@ -188,7 +188,7 @@ const Hero = () => {
 
             {/* Experience Floating Badge */}
             <div
-              className="glass-card"
+              className="glass-card hero-profile-badge"
               style={{
                 position: 'absolute',
                 bottom: '0px',
@@ -206,8 +206,8 @@ const Hero = () => {
                 <CheckCircle2 size={20} />
               </div>
               <div>
-                <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#fff' }}>1+ Years</div>
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Java & SQL Dev</div>
+                <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#fff' }}>Fresher</div>
+                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Java Developer</div>
               </div>
             </div>
           </motion.div>
@@ -340,6 +340,10 @@ const Hero = () => {
           #home .hero-social-icons {
             flex-wrap: wrap;
             justify-content: center;
+          }
+          #home .hero-profile-badge {
+            right: 0 !important;
+            max-width: calc(100% - 1rem);
           }
         }
 
