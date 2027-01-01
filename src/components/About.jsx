@@ -22,7 +22,7 @@ const About = () => {
     <section id="about" className="section-padding" style={{ position: 'relative' }}>
       <div className="container">
         <h2 className="section-title">About <span>Me</span></h2>
-        <p className="section-subtitle">
+        <p className="section-subtitle about-section-subtitle">
           Passionate Java & Backend Developer committed to building scalable systems and intuitive interfaces.
         </p>
 
@@ -120,7 +120,7 @@ const About = () => {
               Engineering Efficient <span className="gradient-text">Backend Logic</span> & Seamless User Experiences
             </h3>
 
-            <p style={{ color: 'var(--text-muted)', lineHeight: 1.8, fontSize: '1.05rem', marginBottom: '1.8rem' }}>
+            <p className="about-bio" style={{ color: 'var(--text-muted)', lineHeight: 1.8, fontSize: '1.05rem', marginBottom: '1.8rem' }}>
               I am a skilled Java developer with hands-on experience in full-cycle software development. I specialize in designing robust database schemes using Oracle SQL, writing clean object-oriented Java code, and crafting modern, responsive web interfaces.
             </p>
 
@@ -157,7 +157,7 @@ const About = () => {
             {/* Interactive Tab Body */}
             <div className="glass-card" style={{ padding: '1.5rem', borderRadius: '12px', minHeight: '140px' }}>
               {activeTab === 'philosophy' && (
-                <div style={{ color: 'var(--text-muted)', lineHeight: 1.7, fontSize: '0.95rem' }}>
+                <div className="about-tab-paragraph" style={{ color: 'var(--text-muted)', lineHeight: 1.7, fontSize: '1.05rem' }}>
                   <p>
                     I believe in writing maintainable, clean code that stands the test of time. Whether optimizing database queries for lightning-fast execution or structuring clean Spring Boot services, my goal is always simplicity, efficiency, and reliability.
                   </p>
@@ -165,7 +165,7 @@ const About = () => {
               )}
 
               {activeTab === 'education' && (
-                <div style={{ color: 'var(--text-muted)', lineHeight: 1.7, fontSize: '0.95rem' }}>
+                <div className="about-tab-paragraph" style={{ color: 'var(--text-muted)', lineHeight: 1.7, fontSize: '1.05rem' }}>
                   <div style={{ fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.3rem' }}>
                     Master of Computer Applications (MCA)
                   </div>
@@ -206,11 +206,26 @@ const About = () => {
       </div>
 
       <style>{`
+        #about .about-section-subtitle,
+        #about .about-bio,
+        #about .about-tab-paragraph,
+        #about .about-tab-paragraph p {
+          text-align: left;
+          font-size: 1.05rem;
+        }
+
         @media (max-width: 900px) {
           #about .about-grid {
             grid-template-columns: 1fr !important;
             gap: 2.5rem;
             text-align: center;
+          }
+          #about .about-section-subtitle,
+          #about .about-bio,
+          #about .about-tab-paragraph,
+          #about .about-tab-paragraph p {
+            margin-left: 0;
+            margin-right: 0;
           }
           #about .about-tabs {
             flex-wrap: wrap;

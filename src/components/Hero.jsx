@@ -1,6 +1,49 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Download, ArrowRight, Github, Linkedin, Mail, Facebook, Youtube, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Download, ArrowRight, Mail, Sparkles, CheckCircle2 } from 'lucide-react';
+
+const SocialIcon = ({ type }) => {
+  const commonProps = {
+    width: 18,
+    height: 18,
+    viewBox: '0 0 24 24',
+    fill: 'currentColor',
+    'aria-hidden': true
+  };
+
+  if (type === 'LinkedIn') {
+    return (
+      <svg {...commonProps}>
+        <circle cx="4" cy="4" r="2" />
+        <rect x="2" y="9" width="4" height="12" />
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+      </svg>
+    );
+  }
+
+  if (type === 'GitHub') {
+    return (
+      <svg {...commonProps}>
+        <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.71.5.1.68-.22.68-.49v-1.89c-2.78.62-3.37-1.2-3.37-1.2-.45-1.18-1.11-1.49-1.11-1.49-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.56 2.35 1.11 2.92.85.09-.66.35-1.11.64-1.36-2.22-.26-4.56-1.14-4.56-5.03 0-1.11.39-2.02 1.03-2.73-.1-.26-.45-1.29.1-2.69 0 0 .84-.28 2.75 1.04A9.3 9.3 0 0 1 12 7.64c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.04 2.75-1.04.55 1.4.2 2.43.1 2.69.64.71 1.03 1.62 1.03 2.73 0 3.9-2.34 4.77-4.57 5.02.36.32.68.94.68 1.89v2.8c0 .27.18.59.69.49A10.14 10.14 0 0 0 22 12.26C22 6.58 17.52 2 12 2z" />
+      </svg>
+    );
+  }
+
+  if (type === 'Facebook') {
+    return (
+      <svg {...commonProps}>
+        <path d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v6h4v-6h3l1-4h-4V9c0-.55.45-1 1-1z" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg {...commonProps}>
+      <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z" />
+      <path d="M9.6 15.6V8.4L15.8 12l-6.2 3.6z" fill="#07090e" />
+    </svg>
+  );
+};
 
 const Hero = () => {
   const roles = ["Backend Developer", "Java Full Stack Developer", "Java Developer"];
@@ -67,7 +110,7 @@ const Hero = () => {
             <span style={{ animation: 'pulseGlow 1s infinite', color: 'var(--primary-cyan)' }}>|</span>
           </h2>
 
-          <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', lineHeight: 1.7, marginBottom: '2rem', maxWidth: '540px' }}>
+          <p className="hero-paragraph" style={{ color: 'var(--text-muted)', fontSize: '1.05rem', lineHeight: 1.7, marginBottom: '2rem', maxWidth: '540px' }}>
             A passionate Software & Backend Developer specializing in building high-performance Java applications, designing robust database architectures, and engineering clean, modern web experiences.
           </p>
 
@@ -88,17 +131,17 @@ const Hero = () => {
             </span>
             <div className="hero-social-icons" style={{ display: 'flex', gap: '0.75rem' }}>
               {[
-                { icon: <Linkedin size={18} />, href: 'https://www.linkedin.com', label: 'LinkedIn' },
-                { icon: <Github size={18} />, href: 'https://github.com', label: 'GitHub' },
-                { icon: <Facebook size={18} />, href: 'https://www.facebook.com', label: 'Facebook' },
-                { icon: <Youtube size={18} />, href: 'https://www.youtube.com', label: 'YouTube' },
+                { icon: <SocialIcon type="LinkedIn" />, href: 'https://www.linkedin.com/in/rabindra-dakua', label: 'LinkedIn' },
+                { icon: <SocialIcon type="GitHub" />, href: 'https://github.com/098Rabindra', label: 'GitHub' },
+                { icon: <SocialIcon type="Facebook" />, href: 'https://www.facebook.com', label: 'Facebook' },
+                { icon: <SocialIcon type="YouTube" />, href: 'https://www.youtube.com/', label: 'YouTube' },
                 { icon: <Mail size={18} />, href: 'mailto:dakuarabindra2001@gmail.com', label: 'Email' }
-              ].map((social, i) => (
+              ].map((social) => (
                 <a
-                  key={i}
+                  key={social.label}
                   href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={social.href.startsWith('mailto:') ? undefined : '_blank'}
+                  rel={social.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
                   aria-label={social.label}
                   style={{
                     width: '40px',
@@ -296,7 +339,7 @@ const Hero = () => {
                   <div style={{ color: 'var(--primary-cyan)' }}>$ systemctl status developer</div>
                   <div style={{ color: '#4ade80', display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.3rem' }}>
                     <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#4ade80' }} />
-                    Active: running (ready for hire)
+                    <span>Active: running (ready for hire)</span>
                   </div>
                   <div style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginTop: '0.4rem' }}>
                     Location: India | Relocation: Flexible<br />
@@ -317,6 +360,10 @@ const Hero = () => {
             text-align: center;
           }
           #home p { margin-left: auto; margin-right: auto; }
+          #home .hero-paragraph {
+            text-align: left;
+            font-size: 1.05rem;
+          }
           #home .btn-primary, #home .btn-secondary { justify-content: center; width: 100%; }
           #home .hero-badge {
             max-width: 100%;

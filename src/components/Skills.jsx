@@ -11,7 +11,7 @@ const Skills = () => {
     { name: 'HTML5', level: 90, color: '#f06529', category: 'frontend', icon: <Layout size={18} /> },
     { name: 'CSS3', level: 85, color: '#2965f1', category: 'frontend', icon: <Layout size={18} /> },
     { name: 'JavaScript', level: 80, color: '#f7df1e', category: 'frontend', icon: <Code size={18} /> },
-    { name: 'Python', level: 75, color: '#3776ab', category: 'backend', icon: <Cpu size={18} /> }
+    { name: 'Python', level: 40, color: '#3776ab', category: 'backend', icon: <Cpu size={18} /> }
   ];
 
   const softSkills = [
@@ -99,9 +99,9 @@ const Skills = () => {
                     }}
                   >
                     <motion.div
+                      key={`${skill.name}-${activeCategory}`}
                       initial={{ width: 0 }}
-                      whileInView={{ width: `${skill.level}%` }}
-                      viewport={{ once: true }}
+                      animate={{ width: `${skill.level}%` }}
                       transition={{ duration: 1, delay: index * 0.1 }}
                       style={{
                         height: '100%',
