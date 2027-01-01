@@ -3,6 +3,7 @@ import { Clock, Menu, X, Code2 } from 'lucide-react';
 
 const Navbar = ({ activeSection = 'home', setActiveSection = () => {} }) => {
   const [time, setTime] = useState('');
+  const [mobileTime, setMobileTime] = useState('');
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -14,6 +15,13 @@ const Navbar = ({ activeSection = 'home', setActiveSection = () => {} }) => {
           hour: '2-digit',
           minute: '2-digit',
           second: '2-digit',
+          hour12: true
+        })
+      );
+      setMobileTime(
+        now.toLocaleTimeString('en-US', {
+          hour: '2-digit',
+          minute: '2-digit',
           hour12: true
         })
       );
@@ -105,7 +113,7 @@ const Navbar = ({ activeSection = 'home', setActiveSection = () => {} }) => {
             <Code2 size={22} strokeWidth={2.5} />
           </div>
           <span>
-            Rabindra<span style={{ color: 'var(--primary-cyan)' }}>.dev</span>
+            Rabindra<span className="logo-dev" style={{ color: 'var(--primary-cyan)' }}>.dev</span>
           </span>
         </a>
 
@@ -125,8 +133,9 @@ const Navbar = ({ activeSection = 'home', setActiveSection = () => {} }) => {
           }}
         >
           <Clock size={14} style={{ color: 'var(--primary-cyan)' }} />
-          <span>{time || '00:00:00 AM'}</span>
-          <span style={{ fontSize: '0.7rem', opacity: 0.6 }}>IST</span>
+          <span className="desktop-time">{time || '00:00:00 AM'}</span>
+          <span className="mobile-time">{mobileTime || '00:00 AM'}</span>
+          <span className="timezone-label" style={{ fontSize: '0.7rem', opacity: 0.6 }}>IST</span>
         </div>
 
         {/* Desktop Navigation */}
@@ -212,6 +221,14 @@ const Navbar = ({ activeSection = 'home', setActiveSection = () => {} }) => {
         @media (max-width: 900px) {
           .desktop-nav { display: none !important; }
           .mobile-toggle { display: block !important; }
+          .mobile-time { display: inline !important; }
+          .desktop-time,
+          .timezone-label { display: none !important; }
+          .logo-dev { display: none !important; }
+        }
+
+        @media (min-width: 901px) {
+          .mobile-time { display: none !important; }
         }
       `}</style>
     </header>
