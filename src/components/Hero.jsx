@@ -60,9 +60,17 @@ const Hero = () => {
   const [isDeleting, setIsDeleting] = useState(false);
   const [activeTerminalTab, setActiveTerminalTab] = useState('whoami');
   const [selectedSocial, setSelectedSocial] = useState(null);
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 900px)').matches);
 
   useEffect(() => {
-    const currentRole = roles[currentRoleIndex];
+    const mediaQuery = window.matchMedia('(max-width: 900px)');
+    const handleChange = (event) => setIsMobile(event.matches);
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
+  }, []);
+
+  useEffect(() => {
+    const currentRole = isMobile ? 'Java Developer' : roles[currentRoleIndex];
     let timer = null;
 
     if (!isDeleting && displayText !== currentRole) {
@@ -83,7 +91,7 @@ const Hero = () => {
     return () => {
       if (timer) clearTimeout(timer);
     };
-  }, [displayText, isDeleting, currentRoleIndex]);
+  }, [displayText, isDeleting, currentRoleIndex, isMobile]);
 
   useEffect(() => {
     if (!selectedSocial) return;
