@@ -606,6 +606,7 @@ const Hero = () => {
           #home .container {
             padding-left: 1.1rem;
             padding-right: 1.1rem;
+            width: 100% !important;
           }
           #home .hero-name {
             font-size: 2.1rem;
@@ -618,7 +619,7 @@ const Hero = () => {
             font-size: 0.72rem;
           }
           #home .hero-terminal {
-            width: calc(100vw - 2.2rem) !important;
+            width: 100% !important;
             max-width: 100% !important;
             font-size: 0.68rem !important;
           }

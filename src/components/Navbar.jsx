@@ -72,6 +72,8 @@ const Navbar = ({ activeSection = 'home', setActiveSection = () => {} }) => {
         top: 0,
         left: 0,
         width: '100%',
+        maxWidth: '100vw',
+        overflowX: 'clip',
         zIndex: 1000,
         transition: 'all 0.3s ease',
         background: isScrolled ? 'rgba(7, 9, 14, 0.85)' : 'transparent',
@@ -266,6 +268,9 @@ const Navbar = ({ activeSection = 'home', setActiveSection = () => {} }) => {
         }
 
         @media (max-width: 600px) {
+          header .container {
+            width: 100% !important;
+          }
           header .container {
             padding-left: 0.8rem !important;
             padding-right: 0.8rem !important;

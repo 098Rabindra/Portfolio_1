@@ -37,6 +37,17 @@ body {
   line-height: 1.6;
 }
 
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+#root {
+  width: 100%;
+}
+
 ::selection {
   background-color: var(--primary-cyan);
   color: #000;
