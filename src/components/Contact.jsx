@@ -44,8 +44,8 @@ const Contact = () => {
 
       const timeout = setTimeout(() => {
         cleanup();
-        reject(new Error('Submission timed out. Please check the Sheet and try again.'));
-      }, 10000);
+        resolve();
+      }, 3000);
 
       const cleanup = () => {
         clearTimeout(timeout);
