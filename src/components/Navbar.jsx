@@ -125,17 +125,17 @@ const Navbar = ({ activeSection = 'home', setActiveSection = () => {} }) => {
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '0.5rem',
             background: 'rgba(255, 255, 255, 0.04)',
             border: '1px solid rgba(255, 255, 255, 0.08)',
-            padding: '0.4rem 0.85rem',
             borderRadius: '9999px',
             fontSize: '0.8rem',
             color: 'var(--text-muted)',
             fontFamily: 'var(--font-code)',
-            width: '132px',
+            width: '150px',
             justifyContent: 'center',
-            flexShrink: 0
+            flexShrink: 0,
+            gap: '0.35rem',
+            padding: '0.4rem 0.65rem'
           }}
         >
           <Clock size={14} style={{ color: 'var(--primary-cyan)' }} />
@@ -232,20 +232,27 @@ const Navbar = ({ activeSection = 'home', setActiveSection = () => {} }) => {
           .timezone-label { display: none !important; }
           .logo-dev { display: none !important; }
           .timezone-widget {
-            width: 94px !important;
+            width: 118px !important;
             padding: 0.4rem 0.55rem !important;
             justify-content: center !important;
+            gap: 0.35rem !important;
           }
           .mobile-time {
             display: inline-block !important;
-            width: 68px;
+            width: 78px;
             text-align: center;
             font-variant-numeric: tabular-nums;
+            white-space: nowrap;
           }
         }
 
         @media (min-width: 901px) {
           .mobile-time { display: none !important; }
+          .desktop-time {
+            display: inline-block !important;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+          }
         }
       `}</style>
     </header>
