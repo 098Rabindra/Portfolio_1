@@ -554,6 +554,11 @@ const Hero = () => {
           55%, 100% { transform: translateX(130%); }
         }
 
+        #home .hero-terminal-json-row {
+          display: block;
+          margin-bottom: 0;
+        }
+
         @media (max-width: 960px) {
           #home .container {
             grid-template-columns: 1fr !important;
