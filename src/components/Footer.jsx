@@ -36,6 +36,7 @@ const Footer = () => {
       <div className="container" style={{ maxWidth: '1200px', margin: '0 auto' }}>
         {/* Upper Main Footer Grid */}
         <div
+          className="footer-main-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
@@ -44,8 +45,8 @@ const Footer = () => {
           }}
         >
           {/* Brand & Description */}
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem' }}>
+          <div className="footer-brand-column">
+            <div className="footer-brand-row" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem' }}>
               <div
                 style={{
                   width: '36px',
@@ -61,11 +62,11 @@ const Footer = () => {
                 <Code2 size={20} strokeWidth={2.5} />
               </div>
               <span style={{ fontWeight: 800, fontSize: '1.25rem', color: '#fff' }}>
-                Rabindra<span style={{ color: 'var(--primary-cyan)' }}>.dev</span>
+                Rabindra<span style={{ color: 'var(--primary-cyan)' }}> Dakua</span>
               </span>
             </div>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.6, maxWidth: '340px' }}>
-              Full Stack Java Developer & Web Engineer. Passionate about crafting robust backend applications and sleek, high-performance web experiences.
+            <p className="footer-description" style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.65, maxWidth: '340px', textAlign: 'left', margin: 0, overflowWrap: 'normal', wordBreak: 'normal' }}>
+              Full Stack Java Developer & Web Engineer. Passionate about crafting robust backend applications and sleek, high-performance <br />web experiences.
             </p>
           </div>
 
@@ -74,7 +75,7 @@ const Footer = () => {
             <h4 style={{ color: '#fff', fontSize: '1rem', fontWeight: 700, marginBottom: '1rem' }}>
               Quick Navigation
             </h4>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem 1.2rem' }}>
+            <div className="footer-navigation-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0.6rem 1.2rem', maxWidth: '260px' }}>
               {navLinks.map((link) => (
                 <button
                   key={link.id}
@@ -86,6 +87,7 @@ const Footer = () => {
                     fontSize: '0.9rem',
                     cursor: 'pointer',
                     padding: 0,
+                    textAlign: 'left',
                     transition: 'color 0.2s ease'
                   }}
                   onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--primary-cyan)')}
@@ -98,13 +100,13 @@ const Footer = () => {
           </div>
 
           {/* Social Links */}
-          <div>
+          <div className="footer-connect-column">
             <h4 style={{ color: '#fff', fontSize: '1rem', fontWeight: 700, marginBottom: '1rem' }}>
               Connect With Me
             </h4>
             <div style={{ display: 'flex', gap: '0.8rem' }}>
               <a
-                href="https://github.com"
+                href="https://github.com/098Rabindra/Portfolio_1"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
@@ -206,6 +208,7 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div
+          className="footer-bottom-bar"
           style={{
             display: 'flex',
             flexWrap: 'wrap',
@@ -261,6 +264,58 @@ const Footer = () => {
           </div>
         </div>
       </div>
+      <style>{`
+        @media (max-width: 600px) {
+          footer {
+            padding: 2.5rem 1.1rem 1.5rem !important;
+          }
+          footer .footer-main-grid {
+            grid-template-columns: 1fr !important;
+            gap: 2rem !important;
+            padding-bottom: 2rem !important;
+          }
+          footer .footer-brand-row {
+            gap: 0.55rem !important;
+          }
+          footer .footer-brand-row > span {
+            font-size: 1.05rem !important;
+          }
+          footer .footer-description {
+            max-width: 100% !important;
+            font-size: 0.86rem !important;
+            line-height: 1.55 !important;
+          }
+          footer .footer-description br {
+            display: none;
+          }
+          footer .footer-navigation-grid {
+            max-width: 100% !important;
+            gap: 0.55rem 1.2rem !important;
+          }
+          footer .footer-connect-column > div:last-child {
+            gap: 0.65rem !important;
+          }
+          footer .footer-connect-column > div:last-child > a {
+            width: 38px !important;
+            height: 38px !important;
+          }
+          footer .footer-bottom-bar {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 1rem !important;
+          }
+          footer .footer-bottom-bar > div {
+            width: 100% !important;
+            justify-content: space-between !important;
+          }
+          footer .footer-bottom-bar p {
+            font-size: 0.78rem !important;
+          }
+          footer .footer-bottom-bar span {
+            font-size: 0.76rem !important;
+          }
+        }
+      `}</style>
     </footer>
   );
 };

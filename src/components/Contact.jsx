@@ -101,14 +101,15 @@ const Contact = () => {
               <div style={{ display: 'flex', gap: '0.8rem' }}>
                 {[
                   { icon: <Linkedin size={18} />, href: 'https://www.linkedin.com', name: 'LinkedIn' },
-                  { icon: <Github size={18} />, href: 'https://github.com', name: 'GitHub' },
+                  { icon: <Github size={18} />, href: 'https://github.com/098Rabindra/Portfolio_1', name: 'GitHub' },
                   { icon: <Facebook size={18} />, href: 'https://www.facebook.com', name: 'Facebook' }
                 ].map((s, idx) => (
-                  <a
+                  <motion.a
                     key={idx}
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    className="contact-social-button"
                     style={{
                       padding: '0.6rem 1.1rem',
                       borderRadius: '10px',
@@ -121,19 +122,28 @@ const Contact = () => {
                       textDecoration: 'none',
                       fontSize: '0.85rem',
                       fontWeight: 600,
-                      transition: 'all 0.25s ease'
+                      position: 'relative',
+                      overflow: 'hidden',
+                      boxShadow: '0 0 10px rgba(0, 242, 254, 0.08)'
                     }}
-                    onMouseEnter={(ev) => {
-                      ev.currentTarget.style.borderColor = 'var(--primary-cyan)';
-                      ev.currentTarget.style.color = 'var(--primary-cyan)';
+                    animate={{
+                      y: [0, -3, 0],
+                      boxShadow: [
+                        '0 0 10px rgba(0, 242, 254, 0.08)',
+                        '0 0 18px rgba(0, 242, 254, 0.24)',
+                        '0 0 10px rgba(0, 242, 254, 0.08)'
+                      ]
                     }}
-                    onMouseLeave={(ev) => {
-                      ev.currentTarget.style.borderColor = 'var(--glass-border)';
-                      ev.currentTarget.style.color = 'var(--text-main)';
+                    transition={{
+                      y: { duration: 2.6, repeat: Infinity, ease: 'easeInOut', delay: idx * 0.16 },
+                      boxShadow: { duration: 2.4, repeat: Infinity, ease: 'easeInOut', delay: idx * 0.14 }
                     }}
+                    whileHover={{ scale: 1.04 }}
+                    whileTap={{ scale: 0.97 }}
                   >
-                    {s.icon} {s.name}
-                  </a>
+                    <span aria-hidden="true" className="contact-social-shimmer" />
+                    {s.icon} <span>{s.name}</span>
+                  </motion.a>
                 ))}
               </div>
             </div>
@@ -277,8 +287,11 @@ const Contact = () => {
                   />
                 </div>
 
-                <button type="submit" className="btn-primary" style={{ width: '100%', justifyContent: 'center', marginTop: '0.5rem' }}>
-                  <Send size={18} /> Send Message Now
+                <button type="submit" className="btn-primary send-message-button" style={{ width: '100%', justifyContent: 'center', marginTop: '0.5rem', position: 'relative', overflow: 'hidden' }}>
+                  <span aria-hidden="true" className="send-message-orbit" />
+                  <span aria-hidden="true" className="send-message-wave" />
+                  <span className="send-message-icon"><Send size={18} /></span>
+                  <span>Send Message Now</span>
                 </button>
               </form>
             )}
@@ -287,6 +300,96 @@ const Contact = () => {
         </div>
       </div>
       <style>{`
+        @keyframes send-message-orbit {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+        @keyframes send-message-wave {
+          0% { transform: translateX(-130%) skewX(-18deg); }
+          55%, 100% { transform: translateX(130%) skewX(-18deg); }
+        }
+        @keyframes send-message-breathe {
+          0%, 100% { box-shadow: 0 0 14px rgba(0, 242, 254, 0.18), 0 0 0 0 rgba(0, 242, 254, 0.18); }
+          50% { box-shadow: 0 0 28px rgba(0, 242, 254, 0.42), 0 0 0 8px rgba(0, 242, 254, 0.06); }
+        }
+        @keyframes send-message-bounce {
+          0%, 100% { transform: translate(0, 0) rotate(0deg); }
+          35% { transform: translate(4px, -4px) rotate(-7deg); }
+          65% { transform: translate(-2px, 2px) rotate(3deg); }
+        }
+        #contact .send-message-button {
+          animation: send-message-breathe 2.4s ease-in-out infinite;
+          isolation: isolate;
+        }
+        #contact .send-message-button:hover {
+          animation: send-message-breathe 1.3s ease-in-out infinite;
+        }
+        #contact .send-message-orbit {
+          position: absolute;
+          width: 180%;
+          height: 380%;
+          left: -40%;
+          top: -140%;
+          background: conic-gradient(from 0deg, transparent 0 28%, rgba(0, 242, 254, 0.9) 35%, transparent 43% 72%, rgba(0, 168, 255, 0.72) 82%, transparent 92%);
+          opacity: 0.42;
+          animation: send-message-orbit 4.2s linear infinite;
+          z-index: -1;
+        }
+        #contact .send-message-wave {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(105deg, transparent 25%, rgba(255,255,255,0.52) 50%, transparent 75%);
+          transform: translateX(-130%) skewX(-18deg);
+          animation: send-message-wave 3.2s ease-in-out infinite;
+          z-index: 1;
+          pointer-events: none;
+        }
+        #contact .send-message-icon {
+          display: inline-flex;
+          position: relative;
+          z-index: 2;
+          animation: send-message-bounce 1.8s ease-in-out infinite;
+        }
+        #contact .send-message-button > span:last-child {
+          position: relative;
+          z-index: 2;
+        }
+        @keyframes contact-social-shimmer {
+          0% { transform: translateX(-140%); }
+          55%, 100% { transform: translateX(140%); }
+        }
+        .contact-social-button::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(135deg, #00f2fe, #00a8ff);
+          transform: scale(0);
+          transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+          z-index: 0;
+        }
+        .contact-social-button:hover::before,
+        .contact-social-button:focus-visible::before {
+          transform: scale(1);
+        }
+        .contact-social-button:hover,
+        .contact-social-button:focus-visible {
+          color: #061319 !important;
+          border-color: transparent !important;
+        }
+        .contact-social-button > svg,
+        .contact-social-button > span:not(.contact-social-shimmer) {
+          position: relative;
+          z-index: 1;
+        }
+        .contact-social-button .contact-social-shimmer {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,0.55) 50%, transparent 65%);
+          transform: translateX(-140%);
+          z-index: 2;
+          pointer-events: none;
+          animation: contact-social-shimmer 2.8s ease-in-out infinite;
+        }
         @media (max-width: 900px) {
           #contact .container > div { grid-template-columns: 1fr !important; }
         }

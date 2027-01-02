@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Download, ArrowRight, Mail, Sparkles, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Sparkles, CheckCircle2 } from 'lucide-react';
 
 const SocialIcon = ({ type }) => {
   const commonProps = {
@@ -37,6 +37,14 @@ const SocialIcon = ({ type }) => {
     );
   }
 
+  if (type === 'Twitter') {
+    return (
+      <svg {...commonProps}>
+        <path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.24 4.24 0 0 0 1.88-2.34 8.5 8.5 0 0 1-2.71 1.04 4.25 4.25 0 0 0-7.35 2.91c0 .33.04.66.11.97A12.06 12.06 0 0 1 3.16 4.8a4.25 4.25 0 0 0 1.32 5.68 4.23 4.23 0 0 1-1.93-.53v.05a4.25 4.25 0 0 0 3.41 4.17 4.25 4.25 0 0 1-1.92.07 4.26 4.26 0 0 0 3.97 2.95A8.53 8.53 0 0 1 2.73 19.1c-.35 0-.69-.02-1.03-.06A12.04 12.04 0 0 0 8.22 21c7.84 0 12.13-6.49 12.13-12.13v-.55A8.7 8.7 0 0 0 22.46 6z" />
+      </svg>
+    );
+  }
+
   return (
     <svg {...commonProps}>
       <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z" />
@@ -51,6 +59,7 @@ const Hero = () => {
   const [displayText, setDisplayText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [activeTerminalTab, setActiveTerminalTab] = useState('whoami');
+  const [selectedSocial, setSelectedSocial] = useState(null);
 
   useEffect(() => {
     const currentRole = roles[currentRoleIndex];
@@ -75,6 +84,17 @@ const Hero = () => {
       if (timer) clearTimeout(timer);
     };
   }, [displayText, isDeleting, currentRoleIndex]);
+
+  useEffect(() => {
+    if (!selectedSocial) return;
+
+    const handleEscape = (event) => {
+      if (event.key === 'Escape') setSelectedSocial(null);
+    };
+
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [selectedSocial]);
 
   const handleAvatarError = (e) => {
     const img = e.currentTarget;
@@ -111,67 +131,113 @@ const Hero = () => {
           </h2>
 
           <p className="hero-paragraph" style={{ color: 'var(--text-muted)', fontSize: '1.05rem', lineHeight: 1.7, marginBottom: '2rem', maxWidth: '540px' }}>
-            A passionate Software & Backend Developer specializing in building high-performance Java applications, designing robust database architectures, and engineering clean, modern web experiences.
+            I’m a passionate Software & Backend Developer with hands-on experience as a fresher. I specialize in building high-performance Java applications, designing robust database architectures, and creating clean, modern web experiences. My expertise includes developing dynamic websites, architecting reliable backend systems, and ensuring seamless server-side functionality.
           </p>
 
-          {/* CTA Buttons */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', marginBottom: '2.5rem' }}>
-            <a href="Resume.pdf" download className="btn-primary">
-              <Download size={18} /> Download CV
-            </a>
-            <a href="#projects" className="btn-secondary">
-              View Work <ArrowRight size={18} />
-            </a>
-          </div>
-
           {/* Social Links */}
-          <div className="hero-social" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <span style={{ fontSize: '0.85rem', color: 'var(--text-dim)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              Connect:
-            </span>
-            <div className="hero-social-icons" style={{ display: 'flex', gap: '0.75rem' }}>
+          <div className="hero-social" style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.8rem' }}>
+            <div className="hero-social-icons" style={{ display: 'flex', gap: '0.95rem' }}>
               {[
-                { icon: <SocialIcon type="LinkedIn" />, href: 'https://www.linkedin.com/in/rabindra-dakua', label: 'LinkedIn' },
-                { icon: <SocialIcon type="GitHub" />, href: 'https://github.com/098Rabindra', label: 'GitHub' },
                 { icon: <SocialIcon type="Facebook" />, href: 'https://www.facebook.com', label: 'Facebook' },
+                { icon: <SocialIcon type="LinkedIn" />, href: 'https://www.linkedin.com/in/rabindra-dakua', label: 'LinkedIn' },
+                { icon: <SocialIcon type="Twitter" />, href: 'https://twitter.com/', label: 'Twitter' },
                 { icon: <SocialIcon type="YouTube" />, href: 'https://www.youtube.com/', label: 'YouTube' },
-                { icon: <Mail size={18} />, href: 'mailto:dakuarabindra2001@gmail.com', label: 'Email' }
-              ].map((social) => (
-                <a
+              ].map((social, index) => (
+                <motion.button
                   key={social.label}
-                  href={social.href}
-                  target={social.href.startsWith('mailto:') ? undefined : '_blank'}
-                  rel={social.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                  type="button"
+                  onClick={() => setSelectedSocial(social)}
                   aria-label={social.label}
+                  className="hero-social-circle"
                   style={{
-                    width: '40px',
-                    height: '40px',
-                    borderRadius: '10px',
-                    background: 'rgba(255, 255, 255, 0.04)',
-                    border: '1px solid var(--glass-border)',
+                    width: '44px',
+                    height: '44px',
+                    borderRadius: '50%',
+                    background: 'rgba(0, 242, 254, 0.06)',
+                    border: '2px solid var(--primary-cyan)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: 'var(--text-muted)',
-                    transition: 'all 0.3s ease',
-                    textDecoration: 'none'
+                    color: 'var(--primary-cyan)',
+                    textDecoration: 'none',
+                    boxShadow: '0 0 14px rgba(0, 242, 254, 0.18)',
+                    position: 'relative',
+                    overflow: 'hidden'
                   }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--primary-cyan)';
-                    e.currentTarget.style.color = 'var(--primary-cyan)';
-                    e.currentTarget.style.transform = 'translateY(-3px)';
+                  animate={{
+                    y: [0, -5, 0],
+                    scale: [1, 1.06, 1],
+                    boxShadow: [
+                      '0 0 14px rgba(0, 242, 254, 0.18)',
+                      '0 0 24px rgba(0, 242, 254, 0.38)',
+                      '0 0 14px rgba(0, 242, 254, 0.18)'
+                    ]
                   }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--glass-border)';
-                    e.currentTarget.style.color = 'var(--text-muted)';
-                    e.currentTarget.style.transform = 'translateY(0)';
+                  transition={{
+                    y: { duration: 2.6, repeat: Infinity, ease: 'easeInOut', delay: index * 0.18 },
+                    scale: { duration: 2.6, repeat: Infinity, ease: 'easeInOut', delay: index * 0.18 },
+                    boxShadow: { duration: 2.4, repeat: Infinity, ease: 'easeInOut', delay: index * 0.12 }
                   }}
+                  whileHover={{ y: -7, scale: 1.1, rotate: [0, -5, 5, 0] }}
+                  whileTap={{ scale: 0.94 }}
                 >
                   {social.icon}
-                </a>
+                </motion.button>
               ))}
             </div>
           </div>
+
+          {/* More About Me */}
+          <motion.a
+            href="#about"
+            className="hero-about-button"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '0.7rem',
+              minWidth: '250px',
+              height: '58px',
+              borderRadius: '999px',
+              background: 'linear-gradient(90deg, #00f2fe, #00c6ff)',
+              color: '#061319',
+              fontWeight: 800,
+              fontSize: '1.05rem',
+              letterSpacing: '0.04em',
+              textDecoration: 'none',
+              boxShadow: '0 0 24px rgba(0, 242, 254, 0.35)',
+              position: 'relative',
+              overflow: 'hidden'
+            }}
+            animate={{
+              y: [0, -3, 0],
+              scale: [1, 1.015, 1],
+              boxShadow: [
+                '0 0 20px rgba(0, 242, 254, 0.28)',
+                '0 0 38px rgba(0, 242, 254, 0.52)',
+                '0 0 20px rgba(0, 242, 254, 0.28)'
+              ]
+            }}
+            transition={{
+              y: { duration: 2.8, repeat: Infinity, ease: 'easeInOut' },
+              scale: { duration: 2.8, repeat: Infinity, ease: 'easeInOut' },
+              boxShadow: { duration: 2.2, repeat: Infinity, ease: 'easeInOut' }
+            }}
+            whileHover={{ scale: 1.05, y: -3 }}
+            whileTap={{ scale: 0.97 }}
+          >
+            <span
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background: 'linear-gradient(110deg, transparent 35%, rgba(255,255,255,0.55) 50%, transparent 65%)',
+                transform: 'translateX(-130%)',
+                animation: 'hero-button-shimmer 2.8s ease-in-out infinite'
+              }}
+            />
+            More About Me <ArrowRight size={20} />
+          </motion.a>
         </motion.div>
 
         {/* Right Column: Glowing Profile + Interactive Code Terminal */}
@@ -353,7 +419,127 @@ const Hero = () => {
 
       </div>
 
+      {selectedSocial && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={() => setSelectedSocial(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 9999,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '1.2rem',
+            background: 'rgba(2, 8, 12, 0.86)',
+            backdropFilter: 'blur(10px)'
+          }}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.65, y: 30, rotate: -4 }}
+            animate={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
+            transition={{ type: 'spring', stiffness: 180, damping: 17 }}
+            onClick={(event) => event.stopPropagation()}
+            style={{
+              width: 'min(92vw, 430px)',
+              padding: '1.2rem',
+              borderRadius: '24px',
+              background: '#071116',
+              border: '1px solid rgba(0, 242, 254, 0.45)',
+              boxShadow: '0 0 55px rgba(0, 242, 254, 0.35)',
+              textAlign: 'center',
+              position: 'relative'
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedSocial(null)}
+              aria-label="Close image preview"
+              style={{
+                position: 'absolute',
+                top: '0.7rem',
+                right: '0.7rem',
+                width: '34px',
+                height: '34px',
+                borderRadius: '50%',
+                border: '1px solid rgba(0, 242, 254, 0.45)',
+                background: '#071116',
+                color: '#00f2fe',
+                fontSize: '1.35rem',
+                cursor: 'pointer',
+                zIndex: 2
+              }}
+            >
+              ×
+            </button>
+            <motion.img
+              src="raja1.png"
+              alt="Rabindra Dakua"
+              onError={handleAvatarError}
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: [0.8, 1.03, 1], opacity: 1 }}
+              transition={{ duration: 0.65, ease: 'easeOut' }}
+              style={{
+                width: '100%',
+                aspectRatio: '1',
+                objectFit: 'cover',
+                objectPosition: 'center 15%',
+                borderRadius: '18px',
+                border: '2px solid #00f2fe',
+                boxShadow: '0 0 28px rgba(0, 242, 254, 0.32)'
+              }}
+            />
+            <div style={{ marginTop: '1rem', color: '#fff', fontWeight: 800, fontSize: '1.15rem' }}>
+              Rabindra Dakua
+            </div>
+            <a
+              href={selectedSocial.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary"
+              style={{ marginTop: '1rem', justifyContent: 'center', width: '100%' }}
+            >
+              Open {selectedSocial.label}
+            </a>
+          </motion.div>
+        </motion.div>
+      )}
+
       <style>{`
+        .hero-social-circle::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          border-radius: 50%;
+          background: linear-gradient(135deg, #00f2fe, #00a8ff);
+          transform: scale(0);
+          transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+          z-index: 0;
+        }
+        .hero-social-circle:hover::before,
+        .hero-social-circle:focus-visible::before,
+        .hero-social-circle:active::before {
+          transform: scale(1);
+        }
+        .hero-social-circle:hover,
+        .hero-social-circle:focus-visible,
+        .hero-social-circle:active {
+          color: #061319 !important;
+          border-color: transparent !important;
+          transition: color 0.25s ease, border-color 0.25s ease;
+        }
+        .hero-social-circle svg {
+          position: relative;
+          z-index: 1;
+        }
+
+        @keyframes hero-button-shimmer {
+          0% { transform: translateX(-130%); }
+          55%, 100% { transform: translateX(130%); }
+        }
+
         @media (max-width: 960px) {
           #home .container {
             grid-template-columns: 1fr !important;

@@ -21,10 +21,8 @@ const About = () => {
   return (
     <section id="about" className="section-padding" style={{ position: 'relative' }}>
       <div className="container">
-        <h2 className="section-title">About <span>Me</span></h2>
-        <p className="section-subtitle about-section-subtitle">
-          Passionate Java & Backend Developer committed to building scalable systems and intuitive interfaces.
-        </p>
+        <h2 className="section-title about-section-title">About <span>Me</span></h2>
+     
 
         <div className="about-grid" style={{ display: 'grid', gridTemplateColumns: '0.9fr 1.1fr', gap: '3.5rem', alignItems: 'center' }}>
 
@@ -117,11 +115,11 @@ const About = () => {
             </div>
 
             <h3 style={{ fontSize: '2rem', fontWeight: 700, marginBottom: '1.2rem', lineHeight: 1.3 }}>
-              Engineering Efficient <span className="gradient-text">Backend Logic</span> & Seamless User Experiences
+              MCA Student Building Efficient <span className="gradient-text">Backend Logic</span> & Seamless User Experiences
             </h3>
 
             <p className="about-bio" style={{ color: 'var(--text-muted)', lineHeight: 1.8, fontSize: '1.05rem', marginBottom: '1.8rem' }}>
-              I am a skilled Java developer with hands-on experience in full-cycle software development. I specialize in designing robust database schemes using Oracle SQL, writing clean object-oriented Java code, and crafting modern, responsive web interfaces.
+              I am an MCA student with hands-on experience in full-cycle software development. I specialize in designing robust database schemes using Oracle SQL, writing clean object-oriented Java code, and crafting modern, responsive web interfaces.
             </p>
 
             {/* Interactive Tab Header */}
@@ -206,6 +204,16 @@ const About = () => {
       </div>
 
       <style>{`
+        #about .about-section-title {
+          font-size: 3.4rem;
+          line-height: 1.1;
+          margin-bottom: 2.8rem;
+        }
+
+        #about .about-grid {
+          margin-top: 1.2rem;
+        }
+
         #about .about-section-subtitle,
         #about .about-bio,
         #about .about-tab-paragraph,
@@ -238,6 +246,13 @@ const About = () => {
         }
 
         @media (max-width: 600px) {
+          #about .about-section-title {
+            font-size: 2.7rem;
+            margin-bottom: 2rem;
+          }
+          #about .about-grid {
+            margin-top: 0.4rem;
+          }
           #about .about-strengths {
             grid-template-columns: 1fr !important;
             text-align: left;

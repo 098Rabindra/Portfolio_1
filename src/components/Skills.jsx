@@ -8,6 +8,7 @@ const Skills = () => {
   const techSkills = [
     { name: 'Java', level: 95, color: '#5382a1', category: 'backend', icon: <Terminal size={18} /> },
     { name: 'Oracle SQL', level: 85, color: '#f80000', category: 'database', icon: <Database size={18} /> },
+    { name: 'MySQL', level: 80, color: '#4479a1', category: 'database', icon: <Database size={18} /> },
     { name: 'HTML5', level: 90, color: '#f06529', category: 'frontend', icon: <Layout size={18} /> },
     { name: 'CSS3', level: 85, color: '#2965f1', category: 'frontend', icon: <Layout size={18} /> },
     { name: 'JavaScript', level: 80, color: '#f7df1e', category: 'frontend', icon: <Code size={18} /> },
@@ -19,6 +20,11 @@ const Skills = () => {
     { name: 'Communication', percent: 85, color: '#ff0077' },
     { name: 'Problem Solving', percent: 80, color: '#00ff88' },
     { name: 'Teamwork', percent: 95, color: '#ff9900' }
+  ];
+
+  const javaFrameworks = [
+    { name: 'Hibernate', level: 40, color: '#bcae91' },
+    { name: 'Spring Boot', level: 70, color: '#6db33f' }
   ];
 
   const filteredTech =
@@ -79,7 +85,8 @@ const Skills = () => {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.4rem' }}>
               {filteredTech.map((skill, index) => (
-                <div key={skill.name}>
+                <React.Fragment key={skill.name}>
+                <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.4rem', fontSize: '0.95rem' }}>
                     <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 600 }}>
                       <span style={{ color: skill.color }}>{skill.icon}</span> {skill.name}
@@ -111,6 +118,31 @@ const Skills = () => {
                     />
                   </div>
                 </div>
+                {skill.name === 'Java' && (
+                  <div style={{ marginTop: '-0.7rem', padding: '0.9rem 1rem', borderRadius: '12px', background: 'rgba(0, 242, 254, 0.035)', border: '1px solid rgba(0, 242, 254, 0.12)' }}>
+                    <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--primary-cyan)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.8rem' }}>
+                      Java Framework
+                    </div>
+                    {javaFrameworks.map((framework, frameworkIndex) => (
+                      <div key={framework.name} style={{ marginBottom: frameworkIndex === javaFrameworks.length - 1 ? 0 : '0.75rem' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.35rem', fontSize: '0.85rem' }}>
+                          <span style={{ fontWeight: 600 }}>{framework.name}</span>
+                          <span style={{ color: 'var(--primary-cyan)', fontFamily: 'var(--font-code)', fontWeight: 700 }}>{framework.level}%</span>
+                        </div>
+                        <div style={{ height: '7px', background: 'rgba(255,255,255,0.06)', borderRadius: '9999px', overflow: 'hidden' }}>
+                          <motion.div
+                            initial={{ width: 0 }}
+                            whileInView={{ width: `${framework.level}%` }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.9, delay: frameworkIndex * 0.12 }}
+                            style={{ height: '100%', borderRadius: '9999px', background: `linear-gradient(90deg, ${framework.color}, var(--primary-cyan))` }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                </React.Fragment>
               ))}
             </div>
           </motion.div>
@@ -128,14 +160,14 @@ const Skills = () => {
               <Sparkles style={{ color: 'var(--primary-cyan)' }} /> Professional Strengths
             </h3>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', textAlign: 'center' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', textAlign: 'left', justifyItems: 'start' }}>
               {softSkills.map((skill, index) => {
                 const radius = 40;
                 const circumference = 2 * Math.PI * radius;
                 const strokeDashoffset = circumference - (skill.percent / 100) * circumference;
 
                 return (
-                  <div key={skill.name} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                  <div key={skill.name} style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
                     <div style={{ position: 'relative', width: '100px', height: '100px' }}>
                       <svg
                         width="100"
@@ -185,7 +217,7 @@ const Skills = () => {
                       </div>
                     </div>
 
-                    <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-muted)', marginTop: '0.6rem' }}>
+                    <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-muted)', marginTop: '0.6rem', paddingLeft: '0.35rem' }}>
                       {skill.name}
                     </span>
                   </div>

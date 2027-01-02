@@ -26,20 +26,28 @@ const Certificates = () => {
       description: 'Comprehensive certification in Java core syntax, Object-Oriented Programming (OOP), exception handling, multi-threading, and file IO.'
     },
     {
-      id: 2,
-      title: 'Technology Job Simulation',
-      organization: 'Deloitte',
-      date: 'Professional Simulation',
-      image: 'images/certificate2.jpg',
-      description: 'Completed virtual software engineering simulation covering enterprise tech stacks, system design analysis, and developer troubleshooting.'
-    },
-    {
       id: 3,
-      title: 'SQL Database Fundamentals',
+      title: 'SQL (Basic)',
       organization: 'HackerRank',
       date: 'Skill Verified',
-      image: 'images/certificate3.png',
+      image: 'images/certificate2.png',
       description: 'Certified expertise in complex SQL queries, relational joins, aggregation, schema design, and database data manipulation language (DML).'
+    },
+    {
+      id: 4,
+      title: 'Password Vault & Credential Management System',
+      organization: 'Infosys Springboard',
+      date: 'Project Completion',
+      image: 'images/certificate3.jpg',
+      description: 'Completed the mandatory project for the Password Vault & Credential Management System under the Infosys Springboard program.'
+    },
+    {
+      id: 5,
+      title: 'Google for Bharat Challenge',
+      organization: 'Sattva / Google',
+      date: 'Certificate of Participation',
+      image: 'images/certificate4.jpg',
+      description: 'Participated in the Google for Bharat Challenge conducted by Sattva Human.'
     }
   ];
 

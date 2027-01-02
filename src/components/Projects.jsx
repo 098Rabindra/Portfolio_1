@@ -1,33 +1,13 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Layers, X, CheckCircle2, Sparkles, Terminal, Code2, Cpu, Globe, ArrowRight } from 'lucide-react';
+import { ExternalLink, Layers, X, CheckCircle2, Sparkles, Code2, Globe, ArrowRight } from 'lucide-react';
 
 const Projects = () => {
-  const [filter, setFilter] = useState('all');
   /** @type {[any, Function]} */
   const [selectedProject, setSelectedProject] = useState(/** @type {any} */(null));
   const [hoveredCardId, setHoveredCardId] = useState(null);
 
   const projectsData = [
-    {
-      id: 1,
-      title: 'Java  Quiz Application',
-      category: 'java',
-      categoryLabel: 'Java & Desktop',
-      categoryIcon: <Terminal size={14} />,
-      gradient: 'linear-gradient(135deg, #00f2fe 0%, #4facfe 100%)',
-      image: 'images/java-swing.png',
-      fallbackImage: 'images/java-swing.jpg',
-      tags: ['Java Core', 'Servlet', 'Desktop App', 'JSP', 'MySQL'],
-      description:
-        'An interactive desktop quiz application engineered using Core Java and Servlet GUI components. Offers automated scoring algorithms, time limits per question, and custom result reporting.',
-      features: [
-        'Real-time timer and automatic question submission engine',
-        'Custom Swing components and sleek dark window layout',
-        'Multi-choice answer evaluation and randomized question bank',
-        'Detailed score analysis report card with performance metrics'
-      ]
-    },
     {
       id: 2,
       title: 'Student Management System',
@@ -48,25 +28,6 @@ const Projects = () => {
       ]
     },
     {
-      id: 3,
-      title: 'Face Recognition System',
-      category: 'ml',
-      categoryLabel: 'Python & OpenCV',
-      categoryIcon: <Cpu size={14} />,
-      gradient: 'linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%)',
-      image: 'images/face-recognition.png',
-      fallbackImage: 'images/face-recognition.jpg',
-      tags: ['Python 3', 'OpenCV Vision', 'Machine Learning', 'AI Classifier'],
-      description:
-        'Computer vision biometric system designed to detect, recognize, and log user attendance in real-time using Python video streaming feeds and trained image classifiers.',
-      features: [
-        'Real-time video frame face extraction via Haar Cascade / OpenCV',
-        'High accuracy face matching algorithms & feature encoding',
-        'Automated attendance logging into structured database',
-        'User-friendly visual overlay with real-time bounding boxes'
-      ]
-    },
-    {
       id: 4,
       title: 'Payment Integration System',
       category: 'java',
@@ -84,13 +45,58 @@ const Projects = () => {
         'Transaction logging and automated error handling pipeline',
         'Encrypted token authentication for secure payload handling'
       ]
+    },
+    {
+      id: 5,
+      title: 'Tomato Tracker Project',
+      category: 'java',
+      categoryLabel: 'Java & Spring Boot',
+      categoryIcon: <Code2 size={14} />,
+      gradient: 'linear-gradient(135deg, #f97316 0%, #ef4444 100%)',
+      image: 'images/tomato-tracker-project.png',
+      fallbackImage: 'images/tomato-tracker-project.png',
+      tags: ['Java 25', 'Spring Boot 4.2.1', 'PostgreSQL', 'Redis', 'RabbitMQ', 'JWT'],
+      description:
+        'A production-oriented restaurant order and live delivery tracking backend built with Spring Boot, PostgreSQL, Redis GEO, RabbitMQ, SSE, JWT security, and payment webhook safeguards.',
+      features: [
+        'Spring MVC, Spring Security, Spring Data JPA, and stateless JWT role/ownership authorization',
+        'PostgreSQL durable business data with H2 for automated tests',
+        'Redis GEO and heartbeat tracking with an in-memory alternative for tests/local runs',
+        'RabbitMQ async dispatch with a non-durable in-memory queue alternative',
+        'SSE live updates with initial snapshot plus status, payment, assignment, and location events',
+        'Customer-scoped Idempotency-Key and unique database constraint for order idempotency',
+        'Pessimistic row locks, conditional updates, and optimistic entity versions for concurrency',
+        'HMAC-SHA256 raw-byte payment verification, timestamp tolerance, constant-time comparison, and unique webhook event IDs',
+        'Frontend source is not present in this repository checkout',
+        'H2 and in-memory adapters do not demonstrate production throughput or service behavior'
+      ]
+    },
+    {
+      id: 6,
+      title: 'Password Vault & Credential Management System',
+      category: 'java',
+      categoryLabel: 'Infosys Springboard 7.0 • React & Spring Boot',
+      categoryIcon: <Code2 size={14} />,
+      gradient: 'linear-gradient(135deg, #06b6d4 0%, #2563eb 100%)',
+      image: 'images/Password-Vault.jpg',
+      fallbackImage: 'images/Password-Vault.jpg',
+      tags: ['React.js', 'Spring Boot', 'JWT', 'MFA', 'Docker', 'Cloud'],
+      description:
+        'A full-stack React.js and Spring Boot application for securely storing, organizing, managing, generating, sharing, and monitoring credentials through encrypted vaults.',
+      features: [
+        'Secure authentication and multi-factor authentication workflows',
+        'Encrypted password storage and credential management',
+        'Password generation and password strength analysis',
+        'Secure credential sharing with permission management',
+        'Security monitoring and suspicious activity detection',
+        'Password health and security monitoring analytics dashboards',
+        'Audit logging and threat monitoring',
+        'Personal password management, enterprise credential storage, and team collaboration support',
+        'Docker and cloud deployment',
+        'Developed and deployed a secure password vault and credential management platform'
+      ]
     }
   ];
-
-  const filteredProjects =
-    filter === 'all'
-      ? projectsData
-      : projectsData.filter((p) => p.category === filter);
 
   return (
     <section id="projects" className="section-padding" style={{ position: 'relative' }}>
@@ -100,45 +106,10 @@ const Projects = () => {
           Demonstrating software development skills across Java applications, database design, and intelligent web systems.
         </p>
 
-        {/* Animated Filter Category Bar */}
-        <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '0.85rem', marginBottom: '3.5rem' }}>
-          {[
-            { id: 'all', label: 'All Projects', icon: <Sparkles size={15} /> },
-            { id: 'java', label: 'Java / Backend', icon: <Terminal size={15} /> },
-            { id: 'web', label: 'Web & MySQL', icon: <Globe size={15} /> },
-            { id: 'ml', label: 'Machine Learning', icon: <Cpu size={15} /> }
-          ].map((btn) => {
-            const isActive = filter === btn.id;
-            return (
-              <button
-                key={btn.id}
-                onClick={() => setFilter(btn.id)}
-                style={{
-                  background: isActive ? 'linear-gradient(135deg, var(--primary-blue), var(--primary-cyan))' : 'rgba(255, 255, 255, 0.03)',
-                  color: isActive ? '#07090e' : 'var(--text-muted)',
-                  fontWeight: isActive ? 800 : 600,
-                  border: isActive ? 'none' : '1px solid var(--glass-border)',
-                  padding: '0.65rem 1.3rem',
-                  borderRadius: '12px',
-                  fontSize: '0.9rem',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  boxShadow: isActive ? '0 4px 20px rgba(0, 242, 254, 0.35)' : 'none',
-                  transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
-                }}
-              >
-                {btn.icon} {btn.label}
-              </button>
-            );
-          })}
-        </div>
-
         {/* Interactive Projects Grid */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '2rem' }}>
           <AnimatePresence>
-            {filteredProjects.map((project) => {
+            {projectsData.map((project) => {
               const isHovered = hoveredCardId === project.id;
               return (
                 <motion.div
