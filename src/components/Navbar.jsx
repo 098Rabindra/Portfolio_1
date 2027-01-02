@@ -101,7 +101,7 @@ const Navbar = ({ activeSection = 'home', setActiveSection = () => {} }) => {
           }}
         >
           <div
-            className="timezone-widget"
+            className="navbar-logo-box"
             style={{
               width: '38px',
               height: '38px',
@@ -122,6 +122,7 @@ const Navbar = ({ activeSection = 'home', setActiveSection = () => {} }) => {
 
         {/* Timezone Display Widget */}
         <div
+          className="timezone-widget"
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -234,6 +235,11 @@ const Navbar = ({ activeSection = 'home', setActiveSection = () => {} }) => {
           .navbar-code-logo {
             width: 17px !important;
             height: 17px !important;
+          }
+          .navbar-logo-box {
+            width: 32px !important;
+            height: 32px !important;
+            border-radius: 8px !important;
           }
           .timezone-widget {
             width: 118px !important;
