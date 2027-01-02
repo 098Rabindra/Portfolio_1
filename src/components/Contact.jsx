@@ -17,13 +17,19 @@ const Contact = () => {
     setSubmitError('');
 
     try {
+      const params = new URLSearchParams();
+      params.append('name', formData.name);
+      params.append('email', formData.email);
+      params.append('subject', formData.subject);
+      params.append('message', formData.message);
+
       await fetch('https://script.google.com/macros/s/AKfycbzSZa26WXzM1DEV2CXJmnlQMtTJ4Sk6FXmDNi0dTH5-Q8hh8aTozACs9bVimQ33qx6MbA/exec', {
         method: 'POST',
         mode: 'no-cors',
         headers: {
-          'Content-Type': 'text/plain;charset=utf-8'
+          'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
         },
-        body: JSON.stringify(formData)
+        body: params.toString()
       });
 
       confetti({
