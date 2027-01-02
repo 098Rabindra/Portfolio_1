@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Award, ZoomIn, X, CheckCircle } from 'lucide-react';
+import { Award, ZoomIn, X } from 'lucide-react';
 
 const Certificates = () => {
   /** @type {[any, Function]} */
@@ -140,6 +140,9 @@ const Certificates = () => {
         <AnimatePresence>
           {selectedCert && (
             <div
+              role="button"
+              tabIndex={0}
+              aria-label="Close certificate preview"
               style={{
                 position: 'fixed',
                 inset: 0,
@@ -153,6 +156,9 @@ const Certificates = () => {
                 WebkitBackdropFilter: 'blur(16px)'
               }}
               onClick={() => setSelectedCert(null)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') setSelectedCert(null);
+              }}
             >
               <motion.div
                 initial={{ opacity: 0, scale: 0.9, y: 15 }}

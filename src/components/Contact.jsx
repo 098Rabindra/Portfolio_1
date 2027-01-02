@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, CheckCircle2, Linkedin, Github, Facebook, Sparkles } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle2, LinkedinIcon, GithubIcon, FacebookIcon, Sparkles } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 const Contact = () => {
@@ -100,12 +100,12 @@ const Contact = () => {
               </div>
               <div style={{ display: 'flex', gap: '0.8rem' }}>
                 {[
-                  { icon: <Linkedin size={18} />, href: 'https://www.linkedin.com', name: 'LinkedIn' },
-                  { icon: <Github size={18} />, href: 'https://github.com/098Rabindra/Portfolio_1', name: 'GitHub' },
-                  { icon: <Facebook size={18} />, href: 'https://www.facebook.com', name: 'Facebook' }
+                  { icon: <LinkedinIcon size={18} />, href: 'https://www.linkedin.com', name: 'LinkedIn' },
+                  { icon: <GithubIcon size={18} />, href: 'https://github.com/098Rabindra/Portfolio_1', name: 'GitHub' },
+                  { icon: <FacebookIcon size={18} />, href: 'https://www.facebook.com', name: 'Facebook' }
                 ].map((s, idx) => (
                   <motion.a
-                    key={idx}
+                    key={s.name}
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -184,10 +184,11 @@ const Contact = () => {
             ) : (
               <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '0.4rem' }}>
+                  <label htmlFor="contact-name" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '0.4rem' }}>
                     Your Name *
                   </label>
                   <input
+                    id="contact-name"
                     type="text"
                     required
                     placeholder="e.g. Alex Smith"
@@ -210,10 +211,11 @@ const Contact = () => {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '0.4rem' }}>
+                  <label htmlFor="contact-email" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '0.4rem' }}>
                     Your Email *
                   </label>
                   <input
+                    id="contact-email"
                     type="email"
                     required
                     placeholder="e.g. alex@example.com"
@@ -236,10 +238,11 @@ const Contact = () => {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '0.4rem' }}>
+                  <label htmlFor="contact-subject" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '0.4rem' }}>
                     Subject (Optional)
                   </label>
                   <input
+                    id="contact-subject"
                     type="text"
                     placeholder="e.g. Java Developer Inquiry"
                     value={formData.subject}
@@ -261,10 +264,11 @@ const Contact = () => {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '0.4rem' }}>
+                  <label htmlFor="contact-message" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '0.4rem' }}>
                     Your Message *
                   </label>
                   <textarea
+                    id="contact-message"
                     rows={4}
                     required
                     placeholder="Write your message details here..."

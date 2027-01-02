@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Layers, X, CheckCircle2, Sparkles, Code2, Globe, ArrowRight } from 'lucide-react';
+import { Layers, X, CheckCircle2, Sparkles, Code2, Globe, ArrowRight } from 'lucide-react';
 
 const Projects = () => {
   /** @type {[any, Function]} */
@@ -233,7 +233,7 @@ const Projects = () => {
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '1.25rem' }}>
                         {project.tags.map((tag, idx) => (
                           <span
-                            key={idx}
+                            key={tag}
                             style={{
                               fontSize: '0.75rem',
                               fontWeight: 600,
@@ -280,6 +280,9 @@ const Projects = () => {
         <AnimatePresence>
           {selectedProject && (
             <div
+              role="button"
+              tabIndex={0}
+              aria-label="Close project details"
               style={{
                 position: 'fixed',
                 inset: 0,
@@ -292,6 +295,9 @@ const Projects = () => {
                 backdropFilter: 'blur(20px)'
               }}
               onClick={() => setSelectedProject(null)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') setSelectedProject(null);
+              }}
             >
               {/* Top Right Floating Close Button */}
               <button
@@ -409,7 +415,7 @@ const Projects = () => {
                   </h4>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                     {selectedProject.features.map((feat, idx) => (
-                      <div key={idx} style={{ display: 'flex', alignItems: 'start', gap: '0.75rem', color: 'var(--text-main)', fontSize: '0.95rem' }}>
+                      <div key={feat} style={{ display: 'flex', alignItems: 'start', gap: '0.75rem', color: 'var(--text-main)', fontSize: '0.95rem' }}>
                         <CheckCircle2 size={18} style={{ color: 'var(--primary-cyan)', flexShrink: 0, marginTop: '3px' }} />
                         <span style={{ lineHeight: 1.5 }}>{feat}</span>
                       </div>
@@ -421,7 +427,7 @@ const Projects = () => {
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '2rem' }}>
                   {selectedProject.tags.map((t, idx) => (
                     <span
-                      key={idx}
+                      key={t}
                       style={{
                         background: 'rgba(0, 242, 254, 0.1)',
                         color: 'var(--primary-cyan)',
