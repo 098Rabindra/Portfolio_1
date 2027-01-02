@@ -12,7 +12,14 @@ const Contact = () => {
   const [submitError, setSubmitError] = useState('');
 
   const submitWithHiddenForm = (requestId) =>
-    new Promise((resolve) => {
+    new Promise((resolve, reject) => {
+      const messageHandler = (event) => {
+        if (event.data?.type !== 'portfolio-submit') return;
+        cleanup();
+        if (event.data.status === 'success') resolve();
+        else reject(new Error(event.data.message || 'Submission failed. Please try again.'));
+      };
+
       const iframe = document.createElement('iframe');
       iframe.name = `portfolio-form-${requestId}`;
       iframe.style.display = 'none';
@@ -34,42 +41,21 @@ const Contact = () => {
       });
 
       document.body.appendChild(form);
-      form.submit();
 
-      setTimeout(() => {
+      const timeout = setTimeout(() => {
+        cleanup();
+        reject(new Error('Submission timed out. Please check the Sheet and try again.'));
+      }, 10000);
+
+      const cleanup = () => {
+        clearTimeout(timeout);
+        window.removeEventListener('message', messageHandler);
         form.remove();
         iframe.remove();
-        resolve();
-      }, 1200);
-    });
-
-  const verifySubmission = (requestId) =>
-    new Promise((resolve, reject) => {
-      const callbackName = `portfolioVerify_${Date.now()}_${Math.random().toString(36).slice(2)}`;
-      const script = document.createElement('script');
-      const timeout = setTimeout(() => {
-        delete window[callbackName];
-        script.remove();
-        reject(new Error('Submission verification timed out. Please check the Sheet and try again.'));
-      }, 8000);
-
-      window[callbackName] = (data) => {
-        clearTimeout(timeout);
-        delete window[callbackName];
-        script.remove();
-        if (data && data.found) resolve();
-        else reject(new Error('Submission was not found in the Sheet. Please try again.'));
       };
 
-      script.onerror = () => {
-        clearTimeout(timeout);
-        delete window[callbackName];
-        script.remove();
-        reject(new Error('Could not verify the submission. Please try again.'));
-      };
-
-      script.src = `${APPS_SCRIPT_URL}?requestId=${encodeURIComponent(requestId)}&callback=${callbackName}`;
-      document.body.appendChild(script);
+      window.addEventListener('message', messageHandler);
+      form.submit();
     });
 
   const handleSubmit = async (e) => {
@@ -82,7 +68,6 @@ const Contact = () => {
     try {
       const requestId = `portfolio-${Date.now()}-${Math.random().toString(36).slice(2)}`;
       await submitWithHiddenForm(requestId);
-      await verifySubmission(requestId);
 
       confetti({
         particleCount: 80,
