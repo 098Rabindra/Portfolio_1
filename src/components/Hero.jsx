@@ -331,7 +331,7 @@ const Hero = () => {
 
           {/* Interactive Code Terminal Widget */}
           <div
-            className="glass-card"
+            className="glass-card hero-terminal"
             style={{
               width: '100%',
               maxWidth: '460px',
@@ -381,12 +381,12 @@ const Hero = () => {
             </div>
 
             {/* Terminal Content */}
-            <div style={{ padding: '1rem 1.25rem', minHeight: '130px', color: '#e2e8f0', lineHeight: 1.6 }}>
+            <div className="hero-terminal-content" style={{ padding: '1rem 1.25rem', minHeight: '130px', color: '#e2e8f0', lineHeight: 1.6 }}>
               {activeTerminalTab === 'whoami' && (
                 <div>
                   <div style={{ color: 'var(--primary-cyan)' }}>$ cat developer.json</div>
                   <div style={{ color: 'var(--text-muted)' }}>&#123;</div>
-                  <div style={{ paddingLeft: '1rem' }}>
+                  <div className="hero-terminal-json" style={{ paddingLeft: '1rem' }}>
                     <span style={{ color: '#93c5fd' }}>"name"</span>: <span style={{ color: '#fde047' }}>"Rabindra Dakua"</span>,<br />
                     <span style={{ color: '#93c5fd' }}>"role"</span>: <span style={{ color: '#fde047' }}>"Backend & Java Developer"</span>,<br />
                     <span style={{ color: '#93c5fd' }}>"education"</span>: <span style={{ color: '#fde047' }}>"Master of Computer Applications"</span><br />
@@ -605,6 +605,26 @@ const Hero = () => {
           }
           #home .hero-badge {
             font-size: 0.72rem;
+          }
+          #home .hero-terminal {
+            width: calc(100vw - 2.2rem) !important;
+            max-width: 100% !important;
+            font-size: 0.68rem !important;
+          }
+          #home .hero-terminal-content {
+            padding: 0.85rem 0.75rem !important;
+            line-height: 1.45 !important;
+            overflow-wrap: anywhere !important;
+            word-break: break-word !important;
+          }
+          #home .hero-terminal-json {
+            padding-left: 0.45rem !important;
+            overflow-wrap: anywhere !important;
+            word-break: break-word !important;
+          }
+          #home .hero-terminal button {
+            padding: 0.18rem 0.45rem !important;
+            font-size: 0.65rem !important;
           }
         }
       `}</style>
