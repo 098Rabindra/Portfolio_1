@@ -387,9 +387,15 @@ const Hero = () => {
                   <div style={{ color: 'var(--primary-cyan)' }}>$ cat developer.json</div>
                   <div style={{ color: 'var(--text-muted)' }}>&#123;</div>
                   <div className="hero-terminal-json" style={{ paddingLeft: '1rem' }}>
-                    <span style={{ color: '#93c5fd' }}>"name"</span>: <span style={{ color: '#fde047' }}>"Rabindra Dakua"</span>,<br />
-                    <span style={{ color: '#93c5fd' }}>"role"</span>: <span style={{ color: '#fde047' }}>"Backend & Java Developer"</span>,<br />
-                    <span style={{ color: '#93c5fd' }}>"education"</span>: <span style={{ color: '#fde047' }}>"Master of Computer Applications"</span><br />
+                    <div className="hero-terminal-json-row">
+                      <span style={{ color: '#93c5fd' }}>"name"</span>: <span style={{ color: '#fde047' }}>"Rabindra Dakua"</span>,
+                    </div>
+                    <div className="hero-terminal-json-row">
+                      <span style={{ color: '#93c5fd' }}>"role"</span>: <span style={{ color: '#fde047' }}>"Backend & Java Developer"</span>,
+                    </div>
+                    <div className="hero-terminal-json-row">
+                      <span style={{ color: '#93c5fd' }}>"education"</span>: <span style={{ color: '#fde047' }}>"Master of Computer Applications"</span>
+                    </div>
                   </div>
                   <div style={{ color: 'var(--text-muted)' }}>&#125;</div>
                 </div>
@@ -621,6 +627,11 @@ const Hero = () => {
             padding-left: 0.45rem !important;
             overflow-wrap: anywhere !important;
             word-break: break-word !important;
+          }
+          #home .hero-terminal-json-row {
+            display: grid !important;
+            grid-template-columns: 1fr !important;
+            margin-bottom: 0.35rem;
           }
           #home .hero-terminal button {
             padding: 0.18rem 0.45rem !important;
