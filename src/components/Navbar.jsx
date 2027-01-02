@@ -113,7 +113,7 @@ const Navbar = ({ activeSection = 'home', setActiveSection = () => {} }) => {
               color: '#07090e'
             }}
           >
-            <Code2 size={22} strokeWidth={2.5} />
+            <Code2 className="navbar-code-logo" size={22} strokeWidth={2.5} />
           </div>
           <span>
             Rabindra<span className="logo-dev" style={{ color: 'var(--primary-cyan)' }}>.dev</span>
@@ -231,6 +231,10 @@ const Navbar = ({ activeSection = 'home', setActiveSection = () => {} }) => {
           .desktop-time,
           .timezone-label { display: none !important; }
           .logo-dev { display: none !important; }
+          .navbar-code-logo {
+            width: 17px !important;
+            height: 17px !important;
+          }
           .timezone-widget {
             width: 118px !important;
             padding: 0.4rem 0.55rem !important;
