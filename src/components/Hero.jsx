@@ -634,9 +634,8 @@ const Hero = () => {
             word-break: break-word !important;
           }
           #home .hero-terminal-json-row {
-            display: grid !important;
-            grid-template-columns: 1fr !important;
-            margin-bottom: 0.35rem;
+            display: block !important;
+            margin-bottom: 0;
           }
           #home .hero-terminal button {
             padding: 0.18rem 0.45rem !important;
