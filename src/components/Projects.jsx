@@ -15,6 +15,8 @@ const Projects = () => {
       categoryLabel: 'PHP & MySQL',
       categoryIcon: <Globe size={14} />,
       gradient: 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)',
+      accentColor: '#8b5cf6',
+      accentRgb: '139, 92, 246',
       image: 'images/student-management.png',
       fallbackImage: 'images/student-management.jpg',
       tags: ['PHP 8', 'MySQL Database', 'CRUD Portal', 'Web Security'],
@@ -34,6 +36,8 @@ const Projects = () => {
       categoryLabel: 'Spring Boot & REST',
       categoryIcon: <Code2 size={14} />,
       gradient: 'linear-gradient(135deg, #00f2fe 0%, #00c6ff 100%)',
+      accentColor: '#00f2fe',
+      accentRgb: '0, 242, 254',
       image: 'images/payment-integration-system.png',
       fallbackImage: 'images/payment-integration-system.png',
       tags: ['Java 17', 'Spring Boot', 'REST APIs', 'Payment Gateway'],
@@ -53,6 +57,8 @@ const Projects = () => {
       categoryLabel: 'Java & Spring Boot',
       categoryIcon: <Code2 size={14} />,
       gradient: 'linear-gradient(135deg, #f97316 0%, #ef4444 100%)',
+      accentColor: '#f97316',
+      accentRgb: '249, 115, 22',
       image: 'images/tomato-tracker-project.png',
       fallbackImage: 'images/tomato-tracker-project.png',
       tags: ['Java 25', 'Spring Boot 4.2.1', 'PostgreSQL', 'Redis', 'RabbitMQ', 'JWT'],
@@ -78,6 +84,8 @@ const Projects = () => {
       categoryLabel: 'Infosys Springboard 7.0 • React & Spring Boot',
       categoryIcon: <Code2 size={14} />,
       gradient: 'linear-gradient(135deg, #06b6d4 0%, #2563eb 100%)',
+      accentColor: '#06b6d4',
+      accentRgb: '6, 182, 212',
       image: 'images/Password-Vault.jpg',
       fallbackImage: 'images/Password-Vault.jpg',
       tags: ['React.js', 'Spring Boot', 'JWT', 'MFA', 'Docker', 'Cloud'],
@@ -107,20 +115,29 @@ const Projects = () => {
         </p>
 
         {/* Interactive Projects Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '2rem' }}>
+        <div className="project-grid">
           <AnimatePresence>
-            {projectsData.map((project) => {
+            {projectsData.map((project, index) => {
               const isHovered = hoveredCardId === project.id;
               return (
                 <motion.div
                   key={project.id}
                   layout
-                  initial={{ opacity: 0, y: 25 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, y: index % 2 ? 28 : -28, x: index % 2 ? 18 : -18, scale: 0.96 }}
+                  animate={{ opacity: 1, x: 0, y: 0 }}
                   exit={{ opacity: 0, scale: 0.9 }}
-                  whileHover={{ y: -8 }}
+                  whileHover={{
+                    x: [0, 4, 0, -4, 0],
+                    y: [-8, -12, -8, -4, -8],
+                    rotate: [0, 0.35, 0, -0.35, 0],
+                    transition: {
+                      duration: 2.4,
+                      repeat: Infinity,
+                      ease: 'easeInOut'
+                    }
+                  }}
                   transition={{ duration: 0.35 }}
-                  className="glass-card"
+                  className="glass-card project-card"
                   style={{
                     borderRadius: '22px',
                     overflow: 'hidden',
@@ -128,15 +145,19 @@ const Projects = () => {
                     display: 'flex',
                     flexDirection: 'column',
                     position: 'relative',
-                    border: isHovered ? '1px solid rgba(0, 242, 254, 0.45)' : '1px solid var(--glass-border)',
-                    boxShadow: isHovered ? '0 20px 40px -10px rgba(0, 242, 254, 0.2)' : 'var(--glass-shadow)'
+                    border: isHovered ? '1px solid var(--card-accent)' : '1px solid var(--glass-border)',
+                    boxShadow: isHovered ? '0 20px 40px -10px rgba(var(--card-rgb), 0.28)' : 'var(--glass-shadow)',
+                    '--card-accent': project.accentColor,
+                    '--card-rgb': project.accentRgb
                   }}
                   onMouseEnter={() => setHoveredCardId(project.id)}
                   onMouseLeave={() => setHoveredCardId(null)}
                   onClick={() => setSelectedProject(project)}
                 >
+                  <div className="project-round-glow" aria-hidden="true" />
                   {/* Glowing Top Accent Line */}
                   <div
+                    className="project-hover-overlay"
                     style={{
                       height: '4px',
                       width: '100%',
@@ -147,7 +168,7 @@ const Projects = () => {
                   />
 
                   {/* Project Image Preview Container */}
-                  <div style={{ position: 'relative', height: '210px', overflow: 'hidden', background: '#0b0f19' }}>
+                  <div className="project-image-frame" style={{ position: 'relative', overflow: 'hidden', background: '#0b0f19' }}>
                     <img
                       src={project.image}
                       alt={project.title}
@@ -156,7 +177,7 @@ const Projects = () => {
                         height: '100%',
                         objectFit: 'cover',
                         transform: isHovered ? 'scale(1.1)' : 'scale(1)',
-                        transition: 'transform 0.5s ease'
+                        transition: 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)'
                       }}
                       onError={(ev) => {
                         const img = ev.currentTarget;
@@ -176,11 +197,12 @@ const Projects = () => {
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        opacity: isHovered ? 1 : 0
+                        opacity: isHovered ? 1 : 0,
+                        padding: '1.5rem'
                       }}
                     >
                       <span
-                        className="btn-primary"
+                        className="btn-primary project-explore-button"
                         style={{
                           fontSize: '0.85rem',
                           padding: '0.55rem 1.1rem',
@@ -203,8 +225,8 @@ const Projects = () => {
                         borderRadius: '9999px',
                         fontSize: '0.78rem',
                         fontWeight: 700,
-                        color: 'var(--primary-cyan)',
-                        border: '1px solid rgba(0, 242, 254, 0.35)',
+                        color: 'var(--card-accent)',
+                        border: '1px solid rgba(var(--card-rgb), 0.45)',
                         display: 'flex',
                         alignItems: 'center',
                         gap: '0.4rem',
@@ -216,7 +238,7 @@ const Projects = () => {
                   </div>
 
                   {/* Card Body */}
-                  <div style={{ padding: '1.6rem', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                  <div className="project-card-body" style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                     <div>
                       <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#fff', marginBottom: '0.6rem', lineHeight: 1.3 }}>
                         {project.title}
@@ -238,10 +260,10 @@ const Projects = () => {
                               fontSize: '0.75rem',
                               fontWeight: 600,
                               background: 'rgba(59, 130, 246, 0.1)',
-                              color: '#93c5fd',
+                              color: 'var(--card-accent)',
                               padding: '0.25rem 0.65rem',
                               borderRadius: '8px',
-                              border: '1px solid rgba(59, 130, 246, 0.25)'
+                              border: '1px solid rgba(var(--card-rgb), 0.35)'
                             }}
                           >
                             {tag}
@@ -257,7 +279,7 @@ const Projects = () => {
                           justifyContent: 'space-between',
                           paddingTop: '0.9rem',
                           borderTop: '1px solid var(--glass-border)',
-                          color: isHovered ? 'var(--primary-cyan)' : 'var(--text-main)',
+                          color: isHovered ? 'var(--card-accent)' : 'var(--text-main)',
                           fontSize: '0.88rem',
                           fontWeight: 700,
                           transition: 'color 0.25s ease'
@@ -268,6 +290,141 @@ const Projects = () => {
                         </span>
                         <ArrowRight size={16} style={{ transform: isHovered ? 'translateX(4px)' : 'none', transition: 'transform 0.25s ease' }} />
                       </div>
+                      <style>{`
+                        #projects {
+                          overflow-x: clip;
+                        }
+                        #projects .project-grid {
+                          display: grid;
+                          width: 100%;
+                          min-width: 0;
+                          grid-template-columns: repeat(3, minmax(0, 1fr));
+                          column-gap: 1.25rem;
+                          row-gap: 2.25rem;
+                          align-items: stretch;
+                        }
+                        #projects .project-card {
+                          box-sizing: border-box;
+                          width: 100%;
+                          min-width: 0;
+                          max-width: 100%;
+                          min-height: 590px;
+                          transform-origin: center bottom;
+                          will-change: transform;
+                        }
+                        #projects .project-round-glow {
+                          position: absolute;
+                          inset: 0;
+                          border-radius: 22px;
+                          padding: 2px;
+                          pointer-events: none;
+                          z-index: 4;
+                          opacity: 0;
+                          background: conic-gradient(
+                            from 0deg,
+                            transparent 0deg,
+                            transparent 55deg,
+                            rgba(var(--card-rgb), 0.15) 95deg,
+                            var(--card-accent) 140deg,
+                            rgba(var(--card-rgb), 0.15) 185deg,
+                            transparent 230deg,
+                            transparent 360deg
+                          );
+                          -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+                          -webkit-mask-composite: xor;
+                          mask-composite: exclude;
+                          transition: opacity 0.35s ease;
+                        }
+                        #projects .project-card:hover .project-round-glow {
+                          opacity: 1;
+                          animation: project-round-spin 2.1s linear infinite;
+                        }
+                        @keyframes project-round-spin {
+                          from { transform: rotate(0deg); }
+                          to { transform: rotate(360deg); }
+                        }
+                        #projects .project-image-frame {
+                          width: 100%;
+                          min-width: 0;
+                          height: 220px;
+                          flex: 0 0 220px;
+                        }
+                        #projects .project-card-body {
+                          width: 100%;
+                          min-width: 0;
+                          padding: clamp(1.35rem, 2vw, 1.75rem);
+                        }
+                        #projects .project-hover-overlay {
+                          transition: opacity 0.38s ease, background 0.38s ease, backdrop-filter 0.38s ease !important;
+                        }
+                        #projects .project-explore-button {
+                          margin: 0.75rem;
+                          transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, background 0.32s ease !important;
+                        }
+                        #projects .project-card:hover .project-explore-button {
+                          transform: translateY(-3px) scale(1.02);
+                          box-shadow: 0 10px 28px rgba(var(--card-rgb), 0.48) !important;
+                        }
+                        #projects .project-card:hover .project-image-frame img {
+                          transform: scale(1.09) !important;
+                        }
+                        #projects .project-card:hover .project-image-frame {
+                          box-shadow: inset 0 -30px 45px rgba(0, 0, 0, 0.18);
+                        }
+                        @media (max-width: 1050px) {
+                          #projects .project-grid {
+                            grid-template-columns: repeat(2, minmax(0, 1fr));
+                            column-gap: 1.35rem;
+                            row-gap: 1.75rem;
+                          }
+                        }
+                        @media (max-width: 680px) {
+                          #projects .project-grid {
+                            grid-template-columns: 1fr;
+                            column-gap: 1.15rem;
+                            row-gap: 1.65rem;
+                          }
+                          #projects .project-card {
+                            min-height: 0;
+                          }
+                          #projects .project-image-frame {
+                            height: clamp(190px, 58vw, 230px);
+                            flex-basis: clamp(190px, 58vw, 230px);
+                          }
+                        }
+                        #projects .project-card {
+                          --card-accent: #00f2fe;
+                          --card-rgb: 0, 242, 254;
+                        }
+                        #projects .project-card::before,
+                        #projects .project-card::after {
+                          content: '';
+                          position: absolute;
+                          pointer-events: none;
+                          z-index: 2;
+                        }
+                        #projects .project-card::before {
+                          inset: 0;
+                          background: radial-gradient(circle at 85% 12%, rgba(var(--card-rgb), 0.18), transparent 36%);
+                          opacity: 0;
+                          transition: opacity 0.35s ease;
+                        }
+                        #projects .project-card::after {
+                          top: 0;
+                          left: -55%;
+                          width: 45%;
+                          height: 100%;
+                          background: linear-gradient(90deg, transparent, rgba(var(--card-rgb), 0.14), transparent);
+                          transform: skewX(-15deg);
+                          transition: left 0.65s ease;
+                        }
+                        #projects .project-card:hover::before { opacity: 1; }
+                        #projects .project-card:hover::after { left: 115%; }
+                        #projects .project-card:hover {
+                          border-color: var(--card-accent) !important;
+                          box-shadow: 0 24px 55px -16px rgba(var(--card-rgb), 0.42), 0 0 24px rgba(var(--card-rgb), 0.12) !important;
+                        }
+                      `}</style>
                     </div>
                   </div>
                 </motion.div>
@@ -279,10 +436,18 @@ const Projects = () => {
         {/* Enhanced Project Details Modal */}
         <AnimatePresence>
           {selectedProject && (
-            <div
+            <motion.div
               role="button"
               tabIndex={0}
               aria-label="Close project details"
+              initial={{ opacity: 0, backdropFilter: 'blur(0px)' }}
+              animate={{ opacity: 1, backdropFilter: 'blur(20px)' }}
+              exit={{
+                opacity: 0,
+                backdropFilter: 'blur(0px)',
+                transition: { duration: 0.32, ease: 'easeIn' }
+              }}
+              transition={{ duration: 0.35, ease: 'easeOut' }}
               style={{
                 position: 'fixed',
                 inset: 0,
@@ -336,10 +501,17 @@ const Projects = () => {
               </button>
 
               <motion.div
-                initial={{ opacity: 0, scale: 0.88, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.88, y: 20 }}
-                transition={{ duration: 0.3 }}
+                initial={{ opacity: 0, scale: 0.72, y: 90, rotateX: 12, filter: 'blur(12px)' }}
+                animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0, filter: 'blur(0px)' }}
+                exit={{
+                  opacity: 0,
+                  scale: 0.82,
+                  y: 65,
+                  rotateX: -10,
+                  filter: 'blur(10px)',
+                  transition: { duration: 0.38, ease: [0.55, 0, 1, 0.45] }
+                }}
+                transition={{ type: 'spring', stiffness: 270, damping: 24, mass: 0.8 }}
                 className="glass-card"
                 style={{
                   width: '100%',
@@ -449,7 +621,7 @@ const Projects = () => {
                   </a>
                 </div>
               </motion.div>
-            </div>
+            </motion.div>
           )}
         </AnimatePresence>
 
