@@ -12,6 +12,7 @@ const Navbar = ({ activeSection = 'home', setActiveSection = () => {} }) => {
       const now = new Date();
       setTime(
         now.toLocaleTimeString('en-US', {
+          timeZone: 'Asia/Kolkata',
           hour: '2-digit',
           minute: '2-digit',
           second: '2-digit',
@@ -20,6 +21,7 @@ const Navbar = ({ activeSection = 'home', setActiveSection = () => {} }) => {
       );
       setMobileTime(
         now.toLocaleTimeString('en-US', {
+          timeZone: 'Asia/Kolkata',
           hour: '2-digit',
           minute: '2-digit',
           hour12: true
@@ -99,6 +101,7 @@ const Navbar = ({ activeSection = 'home', setActiveSection = () => {} }) => {
           }}
         >
           <div
+            className="timezone-widget"
             style={{
               width: '38px',
               height: '38px',
@@ -129,7 +132,10 @@ const Navbar = ({ activeSection = 'home', setActiveSection = () => {} }) => {
             borderRadius: '9999px',
             fontSize: '0.8rem',
             color: 'var(--text-muted)',
-            fontFamily: 'var(--font-code)'
+            fontFamily: 'var(--font-code)',
+            width: '132px',
+            justifyContent: 'center',
+            flexShrink: 0
           }}
         >
           <Clock size={14} style={{ color: 'var(--primary-cyan)' }} />
@@ -225,6 +231,17 @@ const Navbar = ({ activeSection = 'home', setActiveSection = () => {} }) => {
           .desktop-time,
           .timezone-label { display: none !important; }
           .logo-dev { display: none !important; }
+          .timezone-widget {
+            width: 94px !important;
+            padding: 0.4rem 0.55rem !important;
+            justify-content: center !important;
+          }
+          .mobile-time {
+            display: inline-block !important;
+            width: 68px;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+          }
         }
 
         @media (min-width: 901px) {
