@@ -6,23 +6,42 @@ import confetti from 'canvas-confetti';
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     if (e) e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
-    // Trigger confetti fireworks
-    confetti({
-      particleCount: 80,
-      spread: 70,
-      origin: { y: 0.6 }
-    });
+    setIsSubmitting(true);
+    setSubmitError('');
 
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({ name: '', email: '', subject: '', message: '' });
-    }, 5000);
+    try {
+      await fetch('https://script.google.com/macros/s/AKfycbzSZa26WXzM1DEV2CXJmnlQMtTJ4Sk6FXmDNi0dTH5-Q8hh8aTozACs9bVimQ33qx6MbA/exec', {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify(formData)
+      });
+
+      confetti({
+        particleCount: 80,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+
+      setSubmitted(true);
+      setTimeout(() => {
+        setSubmitted(false);
+        setFormData({ name: '', email: '', subject: '', message: '' });
+      }, 5000);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Unable to send the message. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -183,6 +202,11 @@ const Contact = () => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
+                {submitError && (
+                  <div role="alert" style={{ padding: '0.85rem 1rem', borderRadius: '10px', background: 'rgba(248, 113, 113, 0.12)', border: '1px solid rgba(248, 113, 113, 0.45)', color: '#fca5a5', fontSize: '0.9rem' }}>
+                    {submitError}
+                  </div>
+                )}
                 <div>
                   <label htmlFor="contact-name" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '0.4rem' }}>
                     Your Name *
@@ -291,11 +315,11 @@ const Contact = () => {
                   />
                 </div>
 
-                <button type="submit" className="btn-primary send-message-button" style={{ width: '100%', justifyContent: 'center', marginTop: '0.5rem', position: 'relative', overflow: 'hidden' }}>
+                <button type="submit" disabled={isSubmitting} className="btn-primary send-message-button" style={{ width: '100%', justifyContent: 'center', marginTop: '0.5rem', position: 'relative', overflow: 'hidden', opacity: isSubmitting ? 0.72 : 1, cursor: isSubmitting ? 'wait' : 'pointer' }}>
                   <span aria-hidden="true" className="send-message-orbit" />
                   <span aria-hidden="true" className="send-message-wave" />
                   <span className="send-message-icon"><Send size={18} /></span>
-                  <span>Send Message Now</span>
+                  <span>{isSubmitting ? 'Sending...' : 'Send Message Now'}</span>
                 </button>
               </form>
             )}
