@@ -242,7 +242,7 @@ const Navbar = ({ activeSection = 'home', setActiveSection = () => {} }) => {
             border-radius: 8px !important;
           }
           .timezone-widget {
-            width: 118px !important;
+            width: 108px !important;
             padding: 0.4rem 0.55rem !important;
             justify-content: center !important;
             gap: 0.35rem !important;
@@ -262,6 +262,34 @@ const Navbar = ({ activeSection = 'home', setActiveSection = () => {} }) => {
             display: inline-block !important;
             white-space: nowrap;
             font-variant-numeric: tabular-nums;
+          }
+        }
+
+        @media (max-width: 600px) {
+          header .container {
+            padding-left: 0.8rem !important;
+            padding-right: 0.8rem !important;
+          }
+          header a[href="#home"] {
+            gap: 0.45rem !important;
+            font-size: 1.05rem !important;
+          }
+          header .navbar-logo-box {
+            width: 30px !important;
+            height: 30px !important;
+            border-radius: 8px !important;
+          }
+          header .timezone-widget {
+            width: 102px !important;
+            padding: 0.35rem 0.45rem !important;
+            gap: 0.25rem !important;
+            font-size: 0.72rem !important;
+          }
+          header .mobile-time {
+            width: 70px !important;
+          }
+          header .mobile-toggle {
+            padding: 0.42rem !important;
           }
         }
       `}</style>
